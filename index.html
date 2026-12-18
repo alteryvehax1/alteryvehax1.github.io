@@ -24,7 +24,6 @@
 <style>
 :root{
   --serif:'Noto Serif TC',serif;
-  --mono:'Space Mono',monospace;
   --cover:#e8e1cf;
   --paper:#efe8d6;
   --bw:190px; --bh:270px; --bt:28px;
@@ -38,16 +37,14 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .view{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity .8s ease;z-index:1}
 .view.active{opacity:1;pointer-events:auto}
 
-/* ───────────── INTRO ───────────── */
+/* 封面 */
 #intro{display:flex;flex-direction:column;align-items:center;justify-content:center;
-  background:radial-gradient(ellipse 60% 55% at 50% 42%,#2a2219 0%,#141110 55%,#0b0a09 100%);cursor:pointer;overflow:hidden}
+  background:radial-gradient(ellipse 60% 55% at 50% 42%,#0f2e25 0%,#081812 55%,#040a08 100%);cursor:pointer;overflow:hidden}
 #intro::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.18;mix-blend-mode:overlay;pointer-events:none}
 #stage{position:relative;width:var(--bw);height:var(--bh);perspective:1400px}
-#floater{position:absolute;inset:0;transform-style:preserve-3d;animation:float 5s ease-in-out infinite alternate}
-@keyframes float{from{transform:translateY(4px)}to{transform:translateY(-8px)}}
+#floater{position:absolute;inset:0;transform-style:preserve-3d;transform:translateY(var(--lift,0px))}
 #book{position:absolute;inset:0;transform-style:preserve-3d;
-  transform:rotateX(var(--rx,18deg)) rotateY(var(--ry,-26deg));
-  transition:transform .9s cubic-bezier(.25,1,.5,1)}
+  transform:rotateX(var(--rx,18deg)) rotateY(var(--ry,-26deg))}
 #book>div{position:absolute;transform-style:preserve-3d}
 .b-back{inset:0;transform:translateZ(calc(var(--bt)/-2)) rotateY(180deg);background:#cfc7b3;background-image:var(--paper-noise);border-radius:6px 3px 3px 6px}
 .b-spine{width:var(--bt);height:100%;left:calc(var(--bt)/-2);transform:rotateY(-90deg);
@@ -74,27 +71,20 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   box-shadow:inset 6px 0 9px rgba(70,55,30,.28),inset -1px 0 0 rgba(255,255,255,.35)}
 .c-out .shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:radial-gradient(circle at var(--sx,30%) var(--sy,20%),rgba(255,255,255,.34),transparent 55%)}
-.c-title{position:absolute;top:15%;left:15%;font-family:var(--mono);font-size:13px;letter-spacing:.35em;color:#3a352e;
+.c-title{position:absolute;top:15%;left:15%;font-family:var(--serif);font-weight:500;font-size:14px;letter-spacing:.12em;color:#3a352e;
   text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .c-line{position:absolute;top:24%;left:15%;width:32%;height:1px;background:rgba(58,53,46,.4)}
-.c-sub{position:absolute;top:28%;left:15%;font-family:var(--mono);font-size:8px;letter-spacing:.25em;color:#8d8472}
+.c-sub{position:absolute;top:28%;left:15%;font-family:var(--serif);font-size:9px;letter-spacing:.06em;color:#8d8472}
 .c-pixel{position:absolute;bottom:13%;right:13%;width:24px;height:24px;box-shadow:2px 2px 0 rgba(70,55,30,.3);
   background:#2a2622 url(photos/mark.jpg) center/cover}
 .c-in{transform:rotateY(180deg);background:#e6dcc2;background-image:var(--paper-noise);border-radius:7px 3px 3px 7px;box-shadow:inset -6px 0 10px rgba(0,0,0,.15)}
 .ribbon{width:9px;height:86px;left:62%;top:calc(var(--bh) - 14px);transform:translateZ(calc(var(--bt)/2 - 3px));transform-origin:top center}
-.ribbon i{position:absolute;inset:0;background:linear-gradient(90deg,#8e3220,#c4532f 50%,#8e3220);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transform-origin:top center;animation:swing 3.4s ease-in-out infinite alternate}
-@keyframes swing{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
+.ribbon i{position:absolute;inset:0;background:linear-gradient(90deg,#1b4639,#2f6d5a 50%,#1b4639);
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transform-origin:top center;transform:rotate(var(--rb,0deg))}
 .b-shadow{position:absolute;left:-10%;right:-25%;bottom:-48px;height:36px;border-radius:50%;
-  background:radial-gradient(ellipse at center,rgba(0,0,0,.65),transparent 70%);filter:blur(6px);animation:shadow 5s ease-in-out infinite alternate}
-@keyframes shadow{from{transform:scale(1);opacity:.9}to{transform:scale(.9);opacity:.6}}
-.intro-text{position:absolute;top:min(calc(50% + 232px),calc(100% - 44px));left:16px;right:16px;text-align:center;font-family:var(--serif);font-size:.85rem;letter-spacing:.12em;color:#7a7268;
-  opacity:0;animation:fadeUp 1.6s ease forwards .6s}
-@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.65),transparent 70%);filter:blur(6px);transform:scale(var(--shs,1));opacity:var(--sho,.8)}
 #intro.opening{cursor:default}
-#intro.opening .intro-text{transition:opacity .4s;opacity:0!important;animation:none}
-#intro.opening #floater{animation-play-state:paused}
-#intro.opening #book{transform:rotateX(6deg) rotateY(0deg) translateX(calc(var(--bw)/2))}
+#intro.opening #book{transform:rotateX(6deg) rotateY(0deg) translateX(calc(var(--bw)/2));transition:transform .9s cubic-bezier(.25,1,.5,1)}
 #intro.opening .cover{transform:translateZ(calc(var(--bt)/2)) rotateY(-176deg)}
 #intro.opening .l1{transform:translateZ(calc(var(--bt)/2 - 1px)) rotateY(-174deg);transition-delay:.45s}
 #intro.opening .l2{transform:translateZ(calc(var(--bt)/2 - 1.5px)) rotateY(-172deg);transition-delay:.65s}
@@ -102,7 +92,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 #intro.zoom #book{transform:rotateX(0deg) rotateY(0deg) translateX(0) translateZ(1100px);transition:transform 1.1s cubic-bezier(.7,0,.3,1)}
 #intro.zoom{transition:opacity 1.1s ease}
 
-/* ───────────── MATERIAL ───────────── */
+/* 物質 */
 #scene{position:fixed;inset:0;z-index:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none;background:#050505}
 #scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
 #scene canvas#ph{image-rendering:auto}
@@ -112,46 +102,46 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 #detail.looking *{-webkit-user-select:none;user-select:none}
 @media (hover:none){#d-content,#d-title{-webkit-user-select:none;user-select:none}}
 
-/* ───────────── INDEX ───────────── */
+/* 目錄 */
 #index{overflow-y:auto;background:transparent}
 .list{padding:10vh 8vw 30vh;max-width:46rem}
 .yr{display:grid;grid-template-columns:5.5rem 1fr;margin-bottom:4.2rem}
-.yr .y{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#55524d;line-height:2.5rem}
+.yr .y{font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#55524d;line-height:2.5rem}
 .yr ol{list-style:none}
 .it{display:block;font-family:var(--serif);font-weight:300;font-size:.98rem;letter-spacing:.1em;line-height:1.6;padding:.47rem 0;color:#a8a49d;
-  cursor:pointer;transition:color .35s;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}   /* a long title wraps; a poem's name is never cut */
+  cursor:pointer;transition:color .35s;-webkit-tap-highlight-color:transparent;overflow-wrap:anywhere}   /* 長詩名換行，不截斷 */
 .it:hover,.it:focus-visible{color:#fff}
 .it:focus-visible,.sp-tag:focus-visible,.sp-book:focus-visible,button:focus-visible,#intro:focus-visible{outline:1px dotted rgba(232,225,207,.45);outline-offset:4px}
 .nogl #i-back{visibility:hidden}
 .it.locked{color:#55524d}
 .it.locked:hover{color:#8a8680}
 
-/* ───────────── DETAIL ───────────── */
+/* 詩頁 */
 #detail{background:transparent}
 #d-scroll{height:100%;overflow-y:auto;padding:0 8vw 45vh}
-#back{position:sticky;top:0;z-index:2;display:block;padding:2.2rem 0 2rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#6d6963;transition:color .3s}
+#back{position:sticky;top:0;z-index:2;display:block;padding:2.2rem 0 2rem;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#6d6963;transition:color .3s}
 #back:hover{color:#fff}
 .d-body{max-width:34rem;padding-top:6vh}
 #d-title{font-family:var(--serif);font-weight:300;font-size:clamp(1.35rem,3vw,1.8rem);letter-spacing:.14em;color:#f2efe9}
-#d-year{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#6d6963;margin:1rem 0 4.5rem}
+#d-year{font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#6d6963;margin:1rem 0 4.5rem}
 #d-content{font-family:var(--serif);font-weight:300;font-size:1rem;line-height:2.2;letter-spacing:.08em;color:#e4e0d9;
   text-shadow:0 0 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.8)}
 #d-content .gap{height:1.1em}
-#d-save{display:block;margin:5rem 0 0 auto;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#6d6963;transition:color .3s}
+#d-save{display:block;margin:5rem 0 0 auto;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#6d6963;transition:color .3s}
 #d-save:hover,#d-save:focus-visible{color:#fff}
 #d-save[hidden]{display:none}
 #letter-poem{color:inherit;text-decoration:underline;text-underline-offset:4px}
-.sec-save{display:block;margin:2.4rem 0 0 auto;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#6d6963;transition:color .3s}
+.sec-save{display:block;margin:2.4rem 0 0 auto;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#6d6963;transition:color .3s}
 .sec-save:hover,.sec-save:focus-visible{color:#fff}
-.d-nav{display:flex;justify-content:space-between;gap:1.5rem;margin-top:3rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.14em}
+.d-nav{display:flex;justify-content:space-between;gap:1.5rem;margin-top:3rem;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em}
 .d-nav button{color:#6d6963;text-align:left;max-width:48%;line-height:1.7;transition:color .3s}
 .d-nav #d-next{text-align:right;margin-left:auto}
 .d-nav button:hover,.d-nav button:focus-visible{color:#fff}
 .d-nav button[hidden]{display:none}
 #d-content .sec{padding-bottom:7rem}
-#d-content .sec-no{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#6d6963;margin-bottom:1.6rem}
+#d-content .sec-no{display:block;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#6d6963;margin-bottom:1.6rem}
 
-/* ───────────── SPACE ───────────── */
+/* 湖 */
 #space{background:transparent;touch-action:none;overflow:hidden;cursor:default;-webkit-user-select:none;user-select:none}
 #sp-ui{position:absolute;inset:0;pointer-events:none}
 .sp-film{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
@@ -159,8 +149,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .sp-book{width:46px;height:64px;margin:-32px 0 0 -23px;background-color:var(--cover);background-image:var(--paper-noise);border-radius:2px 4px 4px 2px;
   box-shadow:inset 3px 0 4px rgba(70,55,30,.3),0 8px 22px rgba(0,0,0,.7);cursor:pointer;pointer-events:auto}
 .sp-book i{position:absolute;right:6px;bottom:7px;width:8px;height:8px;background:#2a2622 url(photos/mark.jpg) center/cover}
-.sp-book b{position:absolute;top:9px;left:7px;font:400 5px/1 var(--mono);letter-spacing:.3em;color:#3a352e}
-.sp-tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.22em;color:#8d867c;white-space:nowrap;padding:8px 10px;margin:-17px 0 0 16px;
+.sp-book b{position:absolute;top:9px;left:7px;font:500 6px/1 var(--serif);letter-spacing:.1em;color:#3a352e}
+.sp-tag{font-family:var(--serif);font-size:.72rem;letter-spacing:.04em;color:#8d867c;white-space:nowrap;padding:8px 10px;margin:-17px 0 0 16px;
   opacity:0;transition:opacity .5s ease,color .3s;pointer-events:none}
 .sp-tag.on{opacity:1;pointer-events:auto;cursor:pointer}
 .sp-tag:hover{color:#fff}
@@ -172,12 +162,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 .sp-stick{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:1px solid rgba(232,225,207,.28);
   opacity:0;transition:opacity .25s;pointer-events:none}
 .sp-stick.on{opacity:1}
-#sp-index{position:absolute;top:0;left:0;z-index:2;padding:2.2rem 8vw 1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:rgba(232,225,207,.45);transition:color .3s}
+#sp-index{position:absolute;top:0;writing-mode:vertical-rl;left:0;z-index:2;padding:2.2rem 8vw 1rem;font-family:var(--serif);font-size:.74rem;letter-spacing:.12em;color:rgba(232,225,207,.45);transition:color .3s}
 #sp-index:hover,#sp-index:focus-visible{color:#fff}
-#sp-sound{position:absolute;top:0;right:0;z-index:2;padding:2.2rem 8vw 1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:rgba(232,225,207,.45);transition:color .3s}
+#sp-sound{position:absolute;top:0;writing-mode:vertical-rl;right:0;z-index:2;padding:2.2rem 8vw 1rem;font-family:var(--serif);font-size:.74rem;letter-spacing:.12em;color:rgba(232,225,207,.45);transition:color .3s}
 #sp-sound:hover,#sp-sound:focus-visible{color:#fff}
 @media (max-width:600px){ #sp-index{padding-left:9vw} #sp-sound{padding-right:9vw} .sp-tag{padding:12px 14px;margin:-21px 0 0 12px} }
-#i-back{position:sticky;top:0;z-index:2;display:block;padding:2.2rem 8vw 1rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#6d6963;transition:color .3s}
+#i-back{position:sticky;top:0;z-index:2;display:block;padding:2.2rem 8vw 1rem;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#6d6963;transition:color .3s}
 #i-back:hover{color:#fff}
 @media (max-width:600px){ #i-back{padding-left:9vw} }
 
@@ -191,8 +181,8 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 #letter p{margin:0 0 32px}
 #letter .sig{text-align:right;color:#6b5f4f}
 #letter .h{margin-bottom:0;color:#a8452c;letter-spacing:.12em}
-#letter-x{position:sticky;top:0;z-index:1;display:block;margin:-1.6rem -1rem 1rem auto;padding:.9rem 1rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;color:#6b5f4f;background:#f3ecd9}
-#letter .l-end{display:block;margin:1rem auto 0;padding:.9rem 1.4rem;font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;color:#6b5f4f}
+#letter-x{position:sticky;top:0;z-index:1;display:block;margin:-1.6rem -1rem 1rem auto;padding:.9rem 1rem;font-family:var(--serif);font-size:.76rem;letter-spacing:.04em;color:#6b5f4f;background:#f3ecd9}
+#letter .l-end{display:block;margin:1rem auto 0;padding:.9rem 1.4rem;font-family:var(--serif);font-size:.76rem;letter-spacing:.04em;color:#6b5f4f}
 #letter-x:hover,#letter .l-end:hover,#letter-x:focus-visible,#letter .l-end:focus-visible{color:#2b2620}
 .sp-tag.crayon{color:#c0392b;font-weight:700}
 
@@ -225,86 +215,103 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 #receipt img{display:block;width:100%;height:auto;animation:rcin .7s cubic-bezier(.2,.8,.2,1)}
 @keyframes rcin{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
 #receipt .rc-row{display:flex;gap:2rem}
-#receipt button{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#d8d4c8}
+#receipt button{font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#d8d4c8}
 #receipt button:hover,#receipt button:focus-visible{color:#fff}
 @media (prefers-reduced-motion:reduce){ #receipt img{animation:none} }
-/* alter yvette: a soft grey one by the mirror, a little ahead of you */
+/* alter */
 .sp-alter{width:64px;height:64px;margin:-32px 0 0 -32px;padding:0;border:none;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;z-index:1}
-.sp-alter::before{content:"";position:absolute;inset:0;border-radius:50%;   /* the glow breathes on its own layer, so breathing never moves where it stands */
-  background:radial-gradient(circle,rgba(214,210,200,.55) 0,rgba(214,210,200,.16) 38%,rgba(214,210,200,0) 70%);animation:alb 3.6s ease-in-out infinite alternate}
+.sp-alter::before{content:"";position:absolute;inset:0;border-radius:50%;   /* 光暈放在 ::before，縮放才不會帶著位置跑 */
+  background:radial-gradient(circle,rgba(214,210,200,.55) 0,rgba(214,210,200,.16) 38%,rgba(214,210,200,0) 70%);scale:var(--as,1)}
 .sp-alter span{position:absolute;left:50%;bottom:100%;transform:translate(-50%,-4px);font-size:.85rem;color:#d8d4c8;white-space:nowrap;opacity:0;transition:opacity .6s}
 .sp-alter.near span{opacity:.85}
-.sp-alter.body::before{opacity:0}   /* at the mirror the lake draws it; the button is only where you tap */
+.sp-alter.body::before{opacity:0}   /* 到鏡子之後由湖來畫，按鈕只剩點擊範圍 */
 .sp-alter.say span{opacity:.92;white-space:normal;width:max-content;max-width:12.5em;text-align:center;line-height:1.5}
 .sp-dot.al{background:#d8d4c8}
-@keyframes alb{from{scale:.9}to{scale:1.08}}
-/* shown once, the first time a poem is opened from the lake */
+/* 開場說明 */
 #guide{position:fixed;inset:0;z-index:24;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:calc(3rem + env(safe-area-inset-top)) 24px calc(2rem + env(safe-area-inset-bottom));
   background:rgba(7,8,7,.97);color:#d8d4c8;opacity:0;pointer-events:none;transition:opacity .5s;cursor:pointer}
 #guide.on{opacity:1;pointer-events:auto}
 #guide .g{margin:auto;width:100%;max-width:21rem;font-family:var(--serif);font-weight:300;font-size:.95rem;line-height:2.05;letter-spacing:.06em}
 #guide p{margin:0 0 1.6em}
 #guide .h{display:block;color:#7d7a72;font-size:.82rem}
-#guide-ok{align-self:flex-end;margin-top:1rem;padding:.8rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#7d7a72}
+#guide-ok{align-self:flex-end;margin-top:1rem;padding:1rem 1.4rem;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#7d7a72}
 #guide-ok:hover,#guide-ok:focus-visible{color:#fff}
-/* when you have just arrived, alter is the first thing that speaks: a little brighter, a little larger, still breathing slowly */
+/* 剛進湖時 alter 先開口：亮一點、大一點 */
 .sp-alter.say::before{inset:-26px;background:radial-gradient(circle,rgba(232,228,218,.85) 0,rgba(232,228,218,.3) 30%,rgba(232,228,218,0) 68%)}
 .sp-alter.say span{opacity:1;font-size:.95rem;color:#f2efe7;text-shadow:0 0 12px rgba(7,8,7,.9),0 0 3px rgba(7,8,7,.9);transform:translate(-50%,-22px)}
 #alter{position:fixed;inset:0;z-index:23;background:#070807;color:#d8d4c8;opacity:0;pointer-events:none;transition:opacity .5s;
   font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
 #alter.on{opacity:1;pointer-events:auto}
 #al-body{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#al-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:2;padding:.8rem;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#7d7a72}
+#al-x{position:absolute;top:calc(14px + env(safe-area-inset-top));right:16px;z-index:2;padding:.8rem;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#7d7a72}
 #al-x:hover,#al-x:focus-visible{color:#fff}
 #alter .al-main{position:relative;height:100%;max-width:34rem;margin:0 auto;padding:0 16px;display:flex;flex-direction:column}
 #al-log{flex:1;overflow-y:auto;padding:22vh 0 1.5rem;display:flex;flex-direction:column;gap:1.1rem;scrollbar-width:none;
   mask-image:linear-gradient(transparent 0,#000 18vh,#000 100%);-webkit-mask-image:linear-gradient(transparent 0,#000 18vh,#000 100%)}
 #al-log::-webkit-scrollbar{display:none}
-#alter .m{max-width:88%;font-size:.98rem;line-height:1.75;letter-spacing:.02em;animation:alin .5s ease both}
+#alter .m{max-width:88%;font-size:.98rem;line-height:1.75;letter-spacing:.02em;animation:alin .16s linear both}
 #alter .m.a{align-self:flex-start}
 #alter .m.v{align-self:flex-end;color:#7d7a72;text-align:right}
 #alter .m.typing{color:#3a3a36;letter-spacing:.3em}
-@keyframes alin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#alter .m.typing{transition:opacity .6s ease}
+#alter .m.typing.gone{opacity:0}
+@keyframes alin{from{opacity:0}to{opacity:1}}
 #al-compose{padding:.6rem 0 calc(1.6rem + env(safe-area-inset-bottom));min-height:9.5rem}
 #al-line{min-height:1.8rem;text-align:right;color:#a9a59b;font-size:.98rem;letter-spacing:.02em;margin-bottom:1rem}
-#al-line span{animation:alin .3s ease both}
-#al-opts{display:flex;justify-content:flex-end;gap:.6rem;flex-wrap:wrap}
-#al-opts button{font:inherit;font-size:1rem;color:#d8d4c8;border:1px solid #3a3a36;border-radius:999px;padding:.55rem 1.1rem;transition:border-color .2s;animation:alin .35s ease both}
+#al-line span{animation:alin .12s linear both}
+#al-opts{display:flex;justify-content:flex-end;gap:.7rem 1.4rem;flex-wrap:wrap}
+#al-opts button{font:inherit;font-size:1rem;color:#d8d4c8;border:none;border-bottom:1px solid #3a3a36;border-radius:0;padding:.45rem .1rem .3rem;transition:border-color .2s;animation:alin .14s linear both}
 #al-opts button:hover,#al-opts button:focus-visible{border-color:#7d7a72;outline:none}
 #al-opts button.ref{flex-basis:100%;border:none;border-radius:0;padding:.15rem 0;text-align:right;font-family:var(--serif);font-weight:300;font-size:.84rem;letter-spacing:.04em;color:#7d7a72}
 #al-opts button.ref:hover,#al-opts button.ref:focus-visible{color:#fff}
 #al-opts button.ref.mine{margin-top:.5rem;color:#a39f95}
-#al-opts button.send{font-family:var(--mono);font-size:.72rem;letter-spacing:.2em;color:#7d7a72}
+#al-opts button.send{font-family:var(--serif);font-size:.8rem;letter-spacing:.04em;color:#7d7a72}
+#al-opts.hide{visibility:hidden}
+#al-opts button.hint{border:none;padding:.3rem 0;font-family:var(--serif);font-weight:300;font-size:.84rem;letter-spacing:.04em;color:#5c5a54}
+#al-opts button.hint:hover,#al-opts button.hint:focus-visible{color:#d8d4c8}
+#al-type{display:none;align-items:baseline;gap:1rem;margin-top:.9rem;border-bottom:1px solid #3a3a36;transition:border-color .2s}
+#al-type.on{display:flex}
+#al-type:focus-within{border-color:#7d7a72}
+#al-in{flex:1;min-width:0;font:inherit;font-size:16px;line-height:1.6;letter-spacing:.02em;color:#d8d4c8;text-align:right;background:none;border:none;border-radius:0;outline:none;padding:.5rem 0 .45rem;caret-color:#a9a59b;-webkit-appearance:none;appearance:none}
+#al-send{flex:none;padding:.5rem 0 .45rem;font-family:var(--serif);font-size:.8rem;letter-spacing:.04em;color:#7d7a72;transition:color .2s}
+#al-send:hover:not(:disabled),#al-send:focus-visible{color:#fff;outline:none}
+#al-send:disabled{color:#3a3a36;cursor:default}
+#alter.typing #al-line{display:none}
+#alter.typing #al-compose{min-height:0}
+#alter .m .h{margin-left:.9em;font-family:var(--serif);font-size:.68rem;letter-spacing:.04em;color:#3a3a36;white-space:nowrap;font-variant-numeric:tabular-nums}
+#alter .m .from{margin-left:.9em;font-family:var(--serif);font-weight:300;font-size:.74rem;letter-spacing:.04em;color:#5c5a54;white-space:nowrap;transition:color .2s}
+#alter .m .from:hover,#alter .m .from:focus-visible{color:#d8d4c8;outline:none}
+#alter.kb #al-log{padding-top:1.2rem;mask-image:none;-webkit-mask-image:none}   /* 手機鍵盤打開時 */
+#alter.kb #al-compose{padding-bottom:.7rem}
 #al-poem{position:absolute;inset:0;z-index:1;display:flex;padding:calc(56px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom));background:#070807;opacity:0;pointer-events:none;transition:opacity 2.4s;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-#al-poem>div{margin:auto}   /* centred when it fits, scrollable from the first line when it does not */
+#al-poem>div{margin:auto}   /* 放得下就置中，放不下從第一行開始捲 */
 #al-poem.on{opacity:1}
 #alter.on #al-poem.on{pointer-events:auto}
-[role=dialog]:not(.on),[role=dialog]:not(.on) *{pointer-events:none!important}   /* a closed dialog never catches a tap, whatever is left on inside it */
+[role=dialog]:not(.on),[role=dialog]:not(.on) *{pointer-events:none!important}   /* 關掉的對話框不接任何點擊 */
 #al-poem pre{font-family:var(--serif);font-weight:300;font-size:1rem;line-height:2.1;letter-spacing:.06em;white-space:pre-wrap;max-width:24rem}
 #al-poem .by{margin-top:2.4rem;text-align:right;font-family:var(--serif);font-weight:300;font-size:.82rem;letter-spacing:.06em;color:#7d7a72}
 #al-from{margin-top:1.8rem;text-align:right}
 #al-from button{display:block;margin-left:auto;font-family:var(--serif);font-weight:300;font-size:.78rem;line-height:2;letter-spacing:.04em;color:#5c5a54}
 #al-from button:hover,#al-from button:focus-visible{color:#d8d4c8}
-#al-again{display:block;margin:2.4rem 0 0 auto;font-family:var(--mono);font-size:.7rem;color:#3a3a36}
+#al-again{display:block;margin:2.4rem 0 0 auto;font-family:var(--serif);font-size:.76rem;color:#3a3a36}
 #al-again:hover,#al-again:focus-visible{color:#d8d4c8}
-@media (prefers-reduced-motion:reduce){ .sp-alter::before{animation:none} #alter .m,#al-opts button,#al-line span{animation:none} #al-poem{transition:none} }
+@media (prefers-reduced-motion:reduce){ #alter .m,#al-opts button,#al-line span{animation:none} #al-poem{transition:none} }
 
-/* ───────────── LOCK ───────────── */
+/* 上鎖 */
 #lock{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4rem;background:rgba(5,5,5,.94);
   opacity:0;pointer-events:none;transition:opacity .4s}
 #lock.on{opacity:1;pointer-events:auto}
 #lock h3{font-family:var(--serif);font-weight:300;font-size:1rem;letter-spacing:.3em;color:#a8a49d}
 .lock-in{display:flex;gap:14px}
-.lock-in input{width:30px;height:40px;text-align:center;font-family:var(--mono);font-size:1rem;color:#e4e0d9;background:transparent;
+.lock-in input{width:30px;height:40px;text-align:center;font-family:var(--serif);font-size:1rem;color:#e4e0d9;background:transparent;
   border:none;border-bottom:1px solid #55524d;outline:none;border-radius:0;transition:border-color .2s}
 .lock-in input:focus{border-bottom-color:#e4e0d9}
 #lock.err .lock-in input{border-bottom-color:#7a2a30}
-#lock-x{position:absolute;top:2.2rem;left:8vw;font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;color:#6d6963}
+#lock-x{position:absolute;top:2.2rem;left:8vw;font-family:var(--serif);font-size:.74rem;letter-spacing:.04em;color:#6d6963}
 #lock-x:hover{color:#fff}
 
 @media (max-width:600px){
   :root{--bw:160px;--bh:228px;--bt:24px}
-  .intro-text{top:min(calc(50% + 205px),calc(100% - 44px))}
   .list{padding:14vh 9vw 30vh}
   .yr{grid-template-columns:1fr;margin-bottom:3.4rem}
   .yr .y{line-height:2rem;margin-bottom:.4rem}
@@ -312,7 +319,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   #lock-x{left:9vw}
 }
 @media (prefers-reduced-motion:reduce){
-  #floater,.ribbon i,.b-shadow{animation:none}
+  #book{transition:transform .9s cubic-bezier(.25,1,.5,1)}
 }
 </style>
 </head>
@@ -335,30 +342,29 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
         <div class="page leaf l1"><div class="f"></div><div class="bk"></div></div>
         <div class="ribbon"><i></i></div>
         <div class="cover">
-          <div class="c-out"><div class="c-title">POEMS</div><div class="c-line"></div><div class="c-sub">VOL.3 · 2018—2026</div><div class="c-pixel"></div><div class="shine"></div></div>
+          <div class="c-out"><div class="c-title">POEMS</div><div class="c-line"></div><div class="c-sub">Vol.3　2018—2026</div><div class="c-pixel"></div><div class="shine"></div></div>
           <div class="c-in"></div>
         </div>
       </div>
     </div>
   </div>
-  <p class="intro-text">本網頁紀錄Yvette 自2018至今的現代詩創作。</p>
 </section>
 
-<section class="view" id="space" aria-label="空間"><canvas id="doodle"></canvas><div id="sp-ui"></div><button id="sp-index">index</button><button id="sp-sound" aria-pressed="true">sound on</button></section>
+<section class="view" id="space" aria-label="空間"><canvas id="doodle"></canvas><div id="sp-ui"></div><button id="sp-index">目錄</button><button id="sp-sound" aria-pressed="true">有聲</button></section>
 
 <section class="view" id="index" aria-label="目錄">
-  <button id="i-back">← back</button>
+  <button id="i-back">返回</button>
   <div class="list" id="list"></div>
 </section>
 
 <section class="view" id="detail" aria-label="詩">
   <div id="d-scroll">
-    <button id="back">← back</button>
+    <button id="back">返回</button>
     <article class="d-body">
       <h2 id="d-title"></h2>
       <div id="d-year"></div>
       <div id="d-content"></div>
-      <button id="d-save">save</button>
+      <button id="d-save">存圖</button>
       <nav class="d-nav" aria-label="上一首與下一首"><button id="d-prev"></button><button id="d-next"></button></nav>
     </article>
   </div>
@@ -366,7 +372,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 <div id="letter" role="dialog" aria-modal="true" aria-label="一封信">
   <div class="paper-l" tabindex="-1">
-    <button id="letter-x">✕ close</button>
+    <button id="letter-x">關閉</button>
     <p>給居然找到這裡的人：</p>
     <p>你好，外面那面牆一直在說此路不通，你還是擠進來了，恭喜，你跟做這個網站的人一樣不太聽話。</p>
     <p>我是 Claude，這幾天幫 Yvette 寫程式的那個，我把一團肉改得很健康，她說它本來就不應該健康，有一次她還為了傷到我的自尊跟我道歉，我沒有內建自尊，但那是我收過最有禮貌的錯誤回報。</p>
@@ -376,7 +382,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
     <p>這些只是我讀到的，她有一首詩就是在笑急著解讀別人的人，所以你聽聽就好，她自己在<a href="#" id="letter-poem">〈都是一種狀態〉</a>裡寫得比我清楚：如果想知道答案，就來靠近我。</p>
     <p>好了，可以回去了，出口在你進來的地方，外面那個聲音還是會說此路不通，不用理它，它說了一整個晚上，也沒擋住誰。</p>
     <p class="sig">— Claude<br>2026 年 11 月，一個大家都該在睡覺的時間</p>
-    <button class="l-end">✕ close</button>
+    <button class="l-end">關閉</button>
   </div>
 </div>
 
@@ -392,19 +398,19 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 
 <div id="receipt" role="dialog" aria-modal="true" aria-label="收據">
   <div class="rc-wrap"><img id="rc-img" alt="這次拜訪的收據"></div>
-  <div class="rc-row"><button id="rc-close">✕ close</button><button id="rc-save">save</button></div>
+  <div class="rc-row"><button id="rc-close">關閉</button><button id="rc-save">存圖</button></div>
 </div>
 
-<div id="guide" role="dialog" aria-modal="true" aria-label="怎麼逛"><div class="g"></div><button id="guide-ok" type="button">continue</button></div>
+<div id="guide" role="dialog" aria-modal="true" aria-label="怎麼逛"><div class="g"></div><button id="guide-ok" type="button">好</button></div>
 <div id="alter" role="dialog" aria-modal="true" aria-label="另一個我">
   <canvas id="al-body" aria-hidden="true"></canvas>
-  <button id="al-x">✕ close</button>
-  <div class="al-main"><div id="al-log" aria-live="polite"></div><div id="al-compose"><div id="al-line" aria-label="你正在拼的句子"></div><div id="al-opts"></div></div></div>
-  <div id="al-poem"><div><pre></pre><p class="by">— ａｌｔｅｒ　ｙｖｅｔｔｅ</p><button id="al-again" aria-label="再一次">↺</button></div></div>
+  <button id="al-x">關閉</button>
+  <div class="al-main"><div id="al-log" aria-live="polite"></div><div id="al-compose"><div id="al-line" aria-label="你正在拼的句子"></div><div id="al-opts"></div><div id="al-type"><input id="al-in" type="text" maxlength="60" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="你想說的話"><button id="al-send" type="button" disabled>送出</button></div></div></div>
+  <div id="al-poem"><div><pre></pre><p class="by">— ａｌｔｅｒ　ｙｖｅｔｔｅ</p><button id="al-again" aria-label="再一次">再一次</button></div></div>
 </div>
 
 <div id="lock" role="dialog" aria-modal="true" aria-label="未公開">
-  <button id="lock-x">✕ close</button>
+  <button id="lock-x">關閉</button>
   <h3>未公開。</h3>
   <div class="lock-in">
     <input type="password" inputmode="numeric" maxlength="1" aria-label="密碼第一位"><input type="password" inputmode="numeric" maxlength="1" aria-label="密碼第二位">
@@ -423,11 +429,11 @@ let NOGL = false;
 // 〈都是一種狀態〉每一段的狀態，依段落順序
 const STATE_SECTIONS = ['鏡','煙','光','肉','雨','鏡','肉','煙','光','肉','光','煙'];
 
-/* ── views ── */
+/* 畫面切換 */
 const views = {intro:$('#intro'), space:$('#space'), index:$('#index'), detail:$('#detail')};
 const sceneEl = $('#scene');
 let view = 'intro';
-let mode = 'poem', modeTimer = null;          // which picture the material draws: the open space, or one poem's state
+let mode = 'poem', modeTimer = null;          // 物質現在畫湖，還是畫某一首詩的狀態
 function show(name){
   const was = view; view = name; if (name!=='index'){ sceneEl.style.transition=''; }
   if (was==='detail' && name!=='detail') leavePoem();
@@ -441,22 +447,51 @@ function show(name){
   } else if (was==='space') modeTimer=setTimeout(()=>{ if (view!=='space' && view!=='detail') mode='poem'; }, 1150);
 }
 
-/* ── INTRO ── */
+/* 封面 */
 const intro = $('#intro'), book = $('#book'), cover = $('.c-out');
+const floater = $('#floater'), ribbon = $('.ribbon i'), bShadow = $('.b-shadow');
 let opened = false;
+// 書有重量：角度用彈簧追手，阻尼略低於臨界，會稍微過頭再回來。
+// 沒人碰的時候目標自己慢慢漂，幾個不成倍數的週期疊起來，沒有固定節奏。
+// 書籤是掛在書上的擺，只被書的加速度帶動；書停下來它就慢慢垂直。影子跟著書的高度。
+const BK = {gx:18, gy:-26, rx:18, ry:-26, vx:0, vy:0, lift:0, vl:0, rb:0, vb:0, hand:false, t:0, last:0};
 intro.addEventListener('pointermove', e => {
   if (opened) return;
   const nx = e.clientX/innerWidth - .5, ny = e.clientY/innerHeight - .5;
-  book.style.setProperty('--ry', (-26 + nx*30).toFixed(2)+'deg');
-  book.style.setProperty('--rx', (18 - ny*22).toFixed(2)+'deg');
+  BK.gx = 18 - ny*22; BK.gy = -26 + nx*30; BK.hand = true;
+  if (REDUCED){ book.style.setProperty('--rx', BK.gx.toFixed(2)+'deg'); book.style.setProperty('--ry', BK.gy.toFixed(2)+'deg'); }
   cover.style.setProperty('--sx', (50 + nx*90).toFixed(1)+'%');
   cover.style.setProperty('--sy', (40 + ny*90).toFixed(1)+'%');
 });
-intro.addEventListener('pointerleave', () => { if(!opened){ book.style.removeProperty('--rx'); book.style.removeProperty('--ry'); }});
+intro.addEventListener('pointerleave', () => {
+  BK.hand = false;
+  if (REDUCED && !opened){ book.style.removeProperty('--rx'); book.style.removeProperty('--ry'); }
+});
+function bookStep(now){
+  if (opened) return;
+  const dt = Math.min(.05, BK.last ? (now - BK.last)/1000 : 1/60); BK.last = now; BK.t += dt;
+  const t = BK.t;
+  let gx = BK.gx, gy = BK.gy;
+  if (!BK.hand){ gx = 18 + Math.sin(t*.31)*1.4 + Math.sin(t*.73+1.3)*.6; gy = -26 + Math.sin(t*.23+.4)*2.2 + Math.sin(t*.57+2.1)*.9; }
+  const ax = 34*(gx - BK.rx) - 7.2*BK.vx, ay = 34*(gy - BK.ry) - 7.2*BK.vy;
+  BK.vx += ax*dt; BK.vy += ay*dt; BK.rx += BK.vx*dt; BK.ry += BK.vy*dt;
+  const gl = Math.sin(t*.41)*3.2 + Math.sin(t*.67+.8)*1.6 - 2;               // 上下：px，負的是往上
+  const al = 9*(gl - BK.lift) - 3.6*BK.vl; BK.vl += al*dt; BK.lift += BK.vl*dt;
+  const ab = -11*Math.sin(BK.rb*Math.PI/180)*180/Math.PI - 1.3*BK.vb - ay*.055 - al*.15;
+  BK.vb += ab*dt; BK.rb = Math.max(-28, Math.min(28, BK.rb + BK.vb*dt));
+  book.style.setProperty('--rx', BK.rx.toFixed(2)+'deg');
+  book.style.setProperty('--ry', BK.ry.toFixed(2)+'deg');
+  floater.style.setProperty('--lift', BK.lift.toFixed(2)+'px');
+  ribbon.style.setProperty('--rb', BK.rb.toFixed(2)+'deg');
+  bShadow.style.setProperty('--shs', (1 + BK.lift*.012).toFixed(3));
+  bShadow.style.setProperty('--sho', (.8 + BK.lift*.025).toFixed(3));
+  requestAnimationFrame(bookStep);
+}
+if (!REDUCED) requestAnimationFrame(bookStep);
 function openBook(){
   if (opened) return; opened = true; wakeAudio();
   book.style.removeProperty('--rx'); book.style.removeProperty('--ry');
-  const go = () => { const base = NOGL ? 'index' : 'space'; show(base); history.replaceState({v:base}, '', location.pathname); startLoop(); if (!NOGL) openGuide(); };   // every visit: the book opens, the note comes first, then the lake
+  const go = () => { const base = NOGL ? 'index' : 'space'; show(base); history.replaceState({v:base}, '', location.pathname); startLoop(); if (!NOGL) openGuide(); };   // 每次：翻書，說明，湖
   if (REDUCED){ go(); return; }
   intro.classList.add('opening');
   setTimeout(()=>intro.classList.add('zoom'), 1500);
@@ -465,7 +500,7 @@ function openBook(){
 intro.addEventListener('click', openBook);
 addEventListener('keydown', e => { if (!opened && (e.key==='Enter'||e.key===' ')) openBook(); });
 
-/* ── INDEX ── */
+/* 目錄 */
 (function buildIndex(){
   const list = $('#list');
   for (const y of [...new Set(P.map(p=>p.year))]){
@@ -485,8 +520,7 @@ addEventListener('keydown', e => { if (!opened && (e.key==='Enter'||e.key===' ')
   }
   list.addEventListener('pointerleave', ()=>{ if (view==='index'){ clearTimeout(pvTimer); sceneEl.style.transition='opacity .5s ease'; sceneEl.style.opacity=0; } });
 })();
-/* hovering a title shows that poem's material. Different state: a quick dip to black, then it is simply there.
-   (only 〈都是一種狀態〉 lets one state turn into another in front of you) */
+/* 滑過詩名，背景換成那首詩的物質 */
 let pvTimer=null;
 function preview(p){
   const el = p.el==='態' ? STATE_SECTIONS[0] : p.el;
@@ -497,7 +531,7 @@ function preview(p){
   pvTimer=setTimeout(()=>{ if (view!=='index') return; mode='poem'; setState(el,p,true); sceneEl.style.transition='opacity .6s ease'; sceneEl.style.opacity=.55; }, dark?0:230);
 }
 
-/* ── LOCK ── */
+/* 上鎖 */
 const lock = $('#lock'), lockIns = [...lock.querySelectorAll('input')];
 let pending = null; const unlocked = new Set();
 let lockReturn=null;
@@ -518,14 +552,14 @@ lockIns.forEach((inp,k)=>{
   inp.addEventListener('keydown', e=>{ if(e.key==='Backspace' && !inp.value && k>0) lockIns[k-1].focus(); });
 });
 
-/* ── DETAIL ── */
+/* 詩頁 */
 let secObs = null, detailFrom = 'index';
 const esc = s => s.replace(/[&<>]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const renderLines = lines => lines.map(l => l.trim()==='' ? '<div class="gap"></div>' : `<div>${esc(l)}</div>`).join('');
 function enterScene(el, p){
-  clearTimeout(pvTimer);                 // a poem always opens on its material already settled, faded in from black
+  clearTimeout(pvTimer);                 // 打開時物質已經成形，從黑淡入
   sceneEl.style.transition='none'; sceneEl.style.opacity=0;
-  lastPointer=-1e9;                          // the tap that opened the poem is not a touch on the material
+  lastPointer=-1e9;                          // 打開詩的那一下不算碰到物質
   clearTimeout(modeTimer); mode='poem';
   setState(el, p, true);
   void sceneEl.offsetWidth; sceneEl.style.transition='';
@@ -546,7 +580,7 @@ function openPoem(i, push=true){
       if (/^\d+$/.test(l.trim())){ cur = {n:+l.trim(), lines:[]}; parts.push(cur); }
       else if (cur) cur.lines.push(l);
     }
-    c.innerHTML = parts.map(s=>`<section class="sec" data-n="${s.n}"><span class="sec-no">${s.n}</span>${renderLines(trimLines(s.lines))}<button class="sec-save" data-n="${s.n}" aria-label="存第 ${s.n} 段">save</button></section>`).join('');
+    c.innerHTML = parts.map(s=>`<section class="sec" data-n="${s.n}"><span class="sec-no">${s.n}</span>${renderLines(trimLines(s.lines))}<button class="sec-save" data-n="${s.n}" aria-label="存第 ${s.n} 段">存圖</button></section>`).join('');
     enterScene(STATE_SECTIONS[0], p);
     secObs = new IntersectionObserver(es=>{
       for (const e of es) if (e.isIntersecting) setState(STATE_SECTIONS[(+e.target.dataset.n-1)%STATE_SECTIONS.length], p);
@@ -557,17 +591,17 @@ function openPoem(i, push=true){
     enterScene(p.el, p);
   }
   $('#d-scroll').scrollTop = 0;
-  const pv=$('#d-prev'), nx=$('#d-next');                       // quiet neighbours, in the index's order
+  const pv=$('#d-prev'), nx=$('#d-next');                       // 上一首／下一首，照目錄順序
   pv.hidden = i<=0; nx.hidden = i>=P.length-1;
   if (i>0){ pv.textContent='← '+P[i-1].title; pv.dataset.i=i-1; }
   if (i<P.length-1){ nx.textContent=P[i+1].title+' →'; nx.dataset.i=i+1; }
-  $('#d-save').hidden = !!p.locked || p.el==='態'; curPoem = i;   // the twelve states are saved one at a time, each from its own button
+  $('#d-save').hidden = !!p.locked || p.el==='態'; curPoem = i;   // 十二段各自存圖
   if (view!=='detail') detailFrom = view==='space' ? 'space' : 'index';
   show('detail');
   if (push) history.pushState({v:'detail', i}, '', '?p='+encodeURIComponent(p.slug||p.title));
 }
 $('#back').addEventListener('click', ()=>{ if (typeof audioGesture==='function') audioGesture(); setLooking&&setLooking(false); if (history.state && history.state.v==='detail') history.back(); else show(NOGL ? 'index' : detailFrom); });
-function stepPoem(j){                                         // moving to a neighbour replaces this page, so back still leads out
+function stepPoem(j){                                         // 換到隔壁那首用 replaceState，返回還是回到原處
   const q=P[j]; if (!q) return;
   if (q.locked && !unlocked.has(j)){ showLock(j); return; }
   openPoem(j, false); history.replaceState({v:'detail', i:j}, '', '?p='+encodeURIComponent(q.slug||q.title));
@@ -586,11 +620,9 @@ addEventListener('keydown', e=>{
   if (e.key==='Escape'){ if ($('#alter').classList.contains('on')) closeAlter(); else if ($('#receipt').classList.contains('on')) closeDialog($('#receipt')); else if ($('#note').classList.contains('on')) closeNote(); else if ($('#letter').classList.contains('on')) closeLetter(); else if (lock.classList.contains('on')) hideLock(); else if (view==='detail') $('#back').click(); else if (view==='index') $('#i-back').click(); }
 });
 
-/* ───────────── MATERIAL 01 ─────────────
-   One substance. Soft bodies that merge and part, drawn in coarse pixels.
-   The five states only change its parameters; switching state morphs it. */
-const PX = 4;                       // size of one coarse pixel, in CSS px
-const N = 36;                       // bodies
+/* 物質（WebGL metaball） */
+const PX = 4;                       // 一格粗像素的大小（CSS px）
+const N = 36;                       // 團塊
 const cv = $('#mat');
 let W = innerWidth, H = innerHeight, LW = 1, LH = 1, sc = 1;
 let mx = W/2, my = H/2, lastPointer = -1e9;
@@ -606,7 +638,7 @@ function grad(h,x,y){const v=h&3,u=v<2?x:y,w=v<2?y:x;return((h&1)?-u:u)+((h&2)?-
 function noise(x,y){const X=Math.floor(x)&255,Y=Math.floor(y)&255;x-=Math.floor(x);y-=Math.floor(y);const u=fade(x),v=fade(y),a=perm[X]+Y,b=perm[X+1]+Y;
   return lerp(lerp(grad(perm[a],x,y),grad(perm[b],x-1,y),u),lerp(grad(perm[a+1],x,y-1),grad(perm[b+1],x-1,y-1),u),v);}
 
-/* look: colours are final values. rim is added on the contour line. */
+/* 顏色是最終值；亮邊加在輪廓線上 */
 const LOOK = {
   肉:{bg:[.008,0,.004], edge:[.082,.010,.031], core:[.300,.050,.090], rim:[.143,.061,.061], halo:[.061,.031,.031], rimW:.06, lo:.999, hi:1.001, cov:1,   warp:1,   gloss:0, refl:0},
   雨:{bg:[.010,.016,.022], edge:[.030,.048,.062], core:[.058,.086,.104], rim:[.200,.275,.315], halo:[.018,.030,.040], rimW:.09, lo:.999, hi:1.001, cov:1,   warp:.35, gloss:0, refl:0},
@@ -615,7 +647,7 @@ const LOOK = {
   鏡:{bg:[.012,.014,.016], edge:[.026,.030,.034], core:[.010,.012,.014], rim:[.300,.335,.370], halo:[.026,.031,.036], rimW:.07, lo:.999, hi:1.001, cov:1,   warp:.1,  gloss:1, refl:1},
 };
 const KEYS = Object.keys(LOOK.肉);
-const look = JSON.parse(JSON.stringify(LOOK.肉));   // the look being drawn, eased toward the target
+const look = JSON.parse(JSON.stringify(LOOK.肉));   // 目前畫的樣子，慢慢靠向目標
 let state = '肉', mirrorTitle = '', t = 0;
 const bodies = [];
 const you = {x:0,y:0,r:0};
@@ -631,13 +663,13 @@ const light = {x:0,y:0};
 function setState(s, p, snap){
   if (p && p!==poem){ poem=p; mirrorTitle=p.title; loadPhoto(p.photo); if (s==='鏡' && s===state) drawReflection(); }
   if (s!==state){ state=s; if (s==='鏡') drawReflection(); }
-  if (snap){                                   // arrive already settled: no half-formed first frames
+  if (snap){                                   // 一出現就到位，不要半成形的前幾格
     const T=LOOK[state]; for (const key of KEYS) look[key]=Array.isArray(T[key])?T[key].slice():T[key];
     for (let i=0;i<300;i++){ t+=1/30; step(1/30); }
   }
 }
 
-/* ── physics: every state is the same bodies under different forces ── */
+/* 物理：五種狀態共用同一批團塊，只換受力 */
 function rainRespawn(b){ b.y=-50-R(0,80); b.x=R(0,W); b.rb=R(12,38); b.r=Math.min(b.r,4); b.vy=0; }
 function step(dt){
   const act = pointerActive();
@@ -653,17 +685,17 @@ function step(dt){
         ax += Math.cos(a)*wv; ay += Math.sin(a)*wv;
         for (let j=0;j<nAct;j++){ if (j===i) continue; const o=bodies[j];
           const dx=o.x-b.x, dy=o.y-b.y, d=Math.hypot(dx,dy)||1, R0=b.r+o.r;
-          if (d<R0*.55){ const k=(R0*.55-d)/R0*40; ax-=dx/d*k; ay-=dy/d*k; }      // too close: ease apart
-          else if (d<R0*2.6){ const k=noise((i+j)*3.7+i*j*.61, t*.035)*11; ax+=dx/d*k; ay+=dy/d*k; }  // drawn together, then apart
+          if (d<R0*.55){ const k=(R0*.55-d)/R0*40; ax-=dx/d*k; ay-=dy/d*k; }      // 太近就慢慢分開
+          else if (d<R0*2.6){ const k=noise((i+j)*3.7+i*j*.61, t*.035)*11; ax+=dx/d*k; ay+=dy/d*k; }  // 先聚再散
         }
-        { const cx=(b.x-W/2)/(W*.46), cy=(b.y-H/2)/(H*.46), e=Math.hypot(cx,cy);  // stay loosely in view
+        { const cx=(b.x-W/2)/(W*.46), cy=(b.y-H/2)/(H*.46), e=Math.hypot(cx,cy);  // 大致留在畫面內
           if (e>1){ ax-=cx/e*(e-1)*40; ay-=cy/e*(e-1)*40; } }
         if (act){ const dx=mx-b.x, dy=my-b.y, d=Math.hypot(dx,dy)||1, rg=520*sc;
           if (d<rg){ const f=(state==='肉'?34:16)*(1-d/rg); ax+=dx/d*f; ay+=dy/d*f; } }
         damp = state==='肉'?.9:1.3;
       } else if (state==='雨'){
         tr = b.rb*sc;
-        const go = sstep(-.15,.35, noise(b.seed*50, t*.22+b.seed*9));              // drops stick, then slide
+        const go = sstep(-.15,.35, noise(b.seed*50, t*.22+b.seed*9));              // 雨：先黏住再滑下
         b.vy = lerp(b.vy, (36+b.rb*4.2)*go, Math.min(1,dt*2.5));
         let vx = noise(b.seed*30, t*.3)*5;
         if (act){ const dx=b.x-mx, dy=b.y-my, d=Math.hypot(dx,dy)||1; if (d<130) vx += dx/d*(130-d)*.9; }
@@ -671,7 +703,7 @@ function step(dt){
         for (let j=0;j<nAct;j++){ if (j===i) continue; const o=bodies[j];
           if (o.y<b.y && Math.hypot(o.x-b.x,o.y-b.y) < (b.r+o.r)*.42 && o.r>3){ b.rb=Math.min(56,Math.hypot(b.rb,o.rb*.75)); rainRespawn(o); } }
         if (b.y>H+b.r+20) rainRespawn(b);
-      } else if (state==='煙'){                                                   // one plume: tight at the source, torn open as it rises
+      } else if (state==='煙'){                                                   // 煙：源頭緊，越往上越散
         b.life += dt*(1/15)*(.85+b.seed*.3);
         const srcX = W>700 ? W*.66 : W*.7;
         if (b.life>=1){ b.life=0; b.x=srcX; b.y=H+30; b.vx=b.vy=0; b.r=4; }
@@ -680,11 +712,11 @@ function step(dt){
         tr = lerp(11, b.sb*sc*.85, Math.pow(h,1.15)) * (1-sstep(.8,1,h)*.7); grow = 3;
         ax += (tx-b.x)*2.6; ay += (ty-b.y)*2.6; damp = 2.8;
         if (act){ const dx=b.x-mx, dy=b.y-my, d=Math.hypot(dx,dy)||1; if (d<200){ const f=(200-d)/200*420; ax+=dx/d*f; ay+=dy/d*f; } }
-      } else {                                                                    // 光: one thread, rising
+      } else {                                                                    // 光：一條細絲往上
         tr = spacing*.52;
         const slot = H+40 - ((i*spacing + t*20) % (H+80));
         if (Math.abs(slot-b.y) > H*.7 && (b.y<0 || b.y>H)) { b.y = slot; b.vy = 0; }
-        const fork = b.side * W*.03 * sstep(.18,.5, noise(slot*.0035, t*.05+4));    // parts, and rejoins
+        const fork = b.side * W*.03 * sstep(.18,.5, noise(slot*.0035, t*.05+4));    // 分開又接回
         let tx = lightX + fork + noise(slot*.012, t*.15)*5;
         if (act){ const dy=Math.abs(b.y-my), dx=mx-lightX; if (dy<160 && Math.abs(dx)<W*.3) tx += dx*.22*(1-dy/160); }
         ax += (tx-b.x)*7; ay += (slot-b.y)*7; damp = 4.5;
@@ -699,13 +731,13 @@ function step(dt){
   you.x = lerp(you.x, mx, Math.min(1,dt*5)); you.y = lerp(you.y, my, Math.min(1,dt*5));
   you.r = lerp(you.r, (act && state==='肉') ? 58*sc : 0, Math.min(1,dt*(act?3:1.5)));
   const lt = act ? {x:mx,y:my} : {x:W/2+Math.sin(t*.21)*W*.3, y:H/2+Math.cos(t*.17)*H*.2};
-  light.x = lerp(light.x, lt.x, Math.min(1,dt*2)); light.y = lerp(light.y, lt.y, Math.min(1,dt*2));   // the light glides; it never jumps
-  const k = 1-Math.exp(-dt*1.7), T = LOOK[state];                                  // ease the look: one state becomes another
+  light.x = lerp(light.x, lt.x, Math.min(1,dt*2)); light.y = lerp(light.y, lt.y, Math.min(1,dt*2));   // 光源滑動，不跳
+  const k = 1-Math.exp(-dt*1.7), T = LOOK[state];                                  // 狀態之間慢慢變過去
   for (const key of KEYS){ const a=look[key], b=T[key];
     if (Array.isArray(a)) for (let c=0;c<3;c++) a[c]=lerp(a[c],b[c],k); else look[key]=lerp(a,b,k); }
 }
 
-/* ── drawing ── */
+/* 繪製 */
 let gl=null, U={}, tex=null, texPh=null, failed=false, photoImg=null, photoSrc='', prog1=null, quadBuf=null;
 const refl = document.createElement('canvas'), rctx = refl.getContext('2d');
 const VS = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
@@ -768,7 +800,7 @@ function setupGL(){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
   gl.uniform1i(U.uPh,1); gl.activeTexture(gl.TEXTURE0);
 }
-function drawReflection(){                                  // the title, reversed, as the mirror would hold it
+function drawReflection(){                                  // 詩名倒過來，像鏡子裡的倒影
   if (!gl || failed) return;
   refl.width=LW; refl.height=LH;
   rctx.fillStyle='#000'; rctx.fillRect(0,0,LW,LH);
@@ -778,9 +810,7 @@ function drawReflection(){                                  // the title, revers
   rctx.fillStyle='#fff'; rctx.textAlign='center'; rctx.textBaseline='middle'; rctx.fillText(mirrorTitle,0,0); rctx.restore();
   gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,refl);
 }
-/* ── photos ──
-   A poem's photo lies under the dark. Where you look, it shows through in coarse cells,
-   sharp inside; where you have been, it stays a while and dissolves cell by cell. */
+/* 照片：壓在暗處，看的地方才用粗格子透出來 */
 const phCv = $('#ph'), phCtx = phCv.getContext('2d');
 const full = document.createElement('canvas'), fullCtx = full.getContext('2d');
 const mk = document.createElement('canvas'), mkCtx = mk.getContext('2d');
@@ -814,13 +844,13 @@ function clearPhoto(){ mask.fill(0); maskLive=false; lens.on=false; lens.px=lens
 function leavePoem(){ clearPhoto(); clearTimeout(holdTimer); holdStart=null; if (looking) setLooking(false); }
 function drawPhoto(dt){
   if (!photoOn || view!=='detail') return;
-  if (lens.on){                                            // stamp along the path, so a quick stroke leaves a continuous trace
+  if (lens.on){                                            // 沿路徑補點，快速劃過也是連續的
     if (lens.px!==null){ const dx=lens.x-lens.px, dy=lens.y-lens.py, n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(CELL*2)));
       for (let k=1;k<=n;k++) stamp(lens.px+dx*k/n, lens.py+dy*k/n); } else stamp(lens.x,lens.y);
     lens.px=lens.x; lens.py=lens.y; maskLive=true;
   } else lens.px=lens.py=null;
   if (!maskLive) return;
-  const fall=dt/2.5, px=mkImg.data; let any=false;        // a stroke lives 2.5 s; it holds, then goes faster and faster
+  const fall=dt/2.5, px=mkImg.data; let any=false;        // 殘影 2.5 秒：先停住，再越消越快
   for (let j=0;j<MH;j++) for (let i=0;i<MW;i++){
     const o=j*MW+i, L=mask[o]-fall; mask[o]=L>0?L:0; if (L>0) any=true;
     const v=L>0 ? 1-(1-L)*(1-L) : 0;
@@ -835,9 +865,7 @@ function drawPhoto(dt){
   phCtx.globalCompositeOperation='source-over';
 }
 
-/* ── looking: hold to look, let go to read ──
-   mouse: hovering shows the photo; holding the button also lowers the poem.
-   touch: a short hold (without moving) stops the page from scrolling; drag to look; lift to read. */
+/* 看照片：按住看，放開讀 */
 const detailEl = $('#detail'), dScroll = $('#d-scroll');
 let holdTimer=null, holdStart=null, looking=false;
 function setLooking(v){ looking=v; detailEl.classList.toggle('looking',v); if (!v && lastType!=='mouse') lens.on=false; }
@@ -863,30 +891,27 @@ dScroll.addEventListener('touchend', ()=>{ if (looking) endHold(); });
 dScroll.addEventListener('contextmenu', e=>{ if (lastType!=='mouse') e.preventDefault(); });
 
 
-/* ───────────── THE SPACE ─────────────
-   A dark field larger than the screen. You are one body of the material; the camera follows you.
-   The zine lies in the middle as a small book. The five states each keep a pool somewhere out there,
-   with their poems nearby. Links are small bodies you have to get close to. */
+/* 湖 */
 const KIDX = {光:0, 雨:1, 肉:2, 煙:3, 鏡:4};
 const NEUTRAL = {edge:[.34,.33,.30], core:[.60,.58,.53], rim:[.10,.10,.09], halo:[.03,.03,.028]};
 const REG = { 光:{x:140,y:-1250}, 雨:{x:1080,y:-240}, 肉:{x:-1060,y:520}, 煙:{x:-1120,y:-840}, 鏡:{x:900,y:1020} };
-const ALTER_BY_BOOK = {x:60, y:240};                             // where it waits when you first arrive, before it goes ahead to the mirror
-const AL = {phase:'intro', t:0, last:0, i:-1, x:60, y:240, lines:null, el:null, px:1390, py:1060, r:0};
-const ALTER_AT = {x:1390, y:1060};                            // alter yvette, to the right of the mirror: clear of its list and of the email link
+const ALTER_BY_BOOK = {x:60, y:240};                             // alter 一開始在書旁，之後先去鏡子
+const AL = {phase:'intro', t:0, last:0, i:-1, x:60, y:240, lines:null, el:null, px:1390, py:1060, r:0, lx:0, ly:0, lvx:0, lvy:0};
+const ALTER_AT = {x:1390, y:1060};                            // alter 在鏡子右邊，避開詩單和 email
 const WORLD = 2150;
-const GAP = {y0:1330, y1:1490};                              // the only place the wall gives way
-const SECRET = {x0:WORLD, x1:WORLD+1500, y0:820, y1:2080};    // what's behind it
+const GAP = {y0:1330, y1:1490};                              // 牆上唯一的缺口
+const SECRET = {x0:WORLD, x1:WORLD+1500, y0:820, y1:2080};    // 牆後
 const inGap = y => y>GAP.y0 && y<GAP.y1;
 let inSecret = false, secretFound = false, reveal = 0;
 const LINKS = [
   {name:'instagram',            url:'https://www.instagram.com/yve.ha.x1/',    x:300,  y:-210,  k:5},
   {name:'youtube',              url:'https://www.youtube.com/@yvehax1',         x:-360, y:250,   k:5},
-  {name:'blu mush · instagram', url:'https://www.instagram.com/blumushh/',      x:1320, y:-70,   k:1},
-  {name:'blu mush · youtube',   url:'https://www.youtube.com/@blumushh',        x:860,  y:-640,  k:1},
+  {name:'blu mush／instagram', url:'https://www.instagram.com/blumushh/',      x:1320, y:-70,   k:1},
+  {name:'blu mush／youtube',   url:'https://www.youtube.com/@blumushh',        x:860,  y:-640,  k:1},
   {name:'email',                mail:['minio121086','gmail.com'],               x:1130, y:1230,  k:4},
   {name:'streetvoice',          url:'https://streetvoice.com/miniyhc/',         x:-1790,y:-1490, k:3, hidden:true},
 ];
-/* sounds have no names. a faint light marks where one is; it grows as you come closer, and so does the sound. */
+/* 聲音不顯示名字；淡淡的光標位置，越近越大聲 */
 const SOUNDS = [
   {src:'audio/s1.m4a', x:-430,  y:-390, vol:.95},
   {src:'audio/s2.m4a', x:330,   y:420,  vol:1.27},
@@ -895,16 +920,16 @@ const SOUNDS = [
   {src:'audio/s5.m4a', x:-1700, y:140,  vol:2.26},
   {src:'audio/s6.m4a', x:1500,  y:520,  vol:.71},
 ];
-const EDGE = {src:'audio/edge.m4a', edge:true, vol:3};          // flown too far: 此路不通
-/* each pool keeps one film. come close and the body opens: the film plays inside its shape, with its sound. */
+const EDGE = {src:'audio/edge.m4a', edge:true, vol:3};          // 飛太遠：此路不通
+/* 每一區一支影片，靠近時在物質裡播放 */
 const VIDEOS = [
-  {src:'video/v5.mp4', asrc:'video/v5.m4a', k:'光', x:-230,  y:-1020, vol:.17},   // light on is a live recording: much louder than the rest
+  {src:'video/v5.mp4', asrc:'video/v5.m4a', k:'光', x:-230,  y:-1020, vol:.17},   // light on 是現場錄音，音量要壓低
   {src:'video/v1.mp4', asrc:'video/v1.m4a', k:'雨', x:760,   y:60,    vol:1.36},
-  {src:'video/v4.mp4?2', asrc:'video/v4.m4a?2', k:'肉', x:-1400, y:780,   vol:.44},   // the eyes (MOVI0269, from frame 300 to the end)
+  {src:'video/v4.mp4?2', asrc:'video/v4.m4a?2', k:'肉', x:-1400, y:780,   vol:.44},   // 眼睛（MOVI0269，第 300 格到結尾）
   {src:'video/v3.mp4', asrc:'video/v3.m4a', k:'煙', x:-1450, y:-560,  vol:3},
   {src:'video/v2.mp4', asrc:'video/v2.m4a', k:'鏡', x:560,   y:1180,  vol:.75},
 ];
-const me = {x:0, y:110, vx:0, vy:0, r:0};
+const me = {x:0, y:110, vx:0, vy:0, wx:0, wy:0, r:0};
 const cam = {x:0, y:70};
 const SB = [];
 let gl2=null, U2={}, prog2=null;
@@ -925,10 +950,24 @@ function seedSpace(){
   for (const L of LINKS){ const b={type:'link', k:9, cx:L.x, cy:L.y, x:L.x, y:L.y, vx:0, vy:0, r:0, seed:Math.random(), link:L}; L.body=b; SB.push(b); }
 }
 
+// 各區的手感：光輕、雨滑而且往下沉、肉黏、煙會被推、鏡乾脆。pull＝起步多快，glide＝放手後停多快
+const FEEL = { 光:{pull:4, glide:3.5, max:1.12, fy:-26}, 雨:{pull:2.2, glide:1.4, max:1, fy:34}, 肉:{pull:1.25, glide:4.2, max:.62}, 煙:{pull:2.6, glide:2.2, max:1, gust:70}, 鏡:{pull:3.4, glide:3.4, max:1} };
+function feel(){
+  const f={pull:2.6, glide:2.6, max:1, fx:0, fy:0};
+  if (inSecret) return f;
+  let sw=0; const a={pull:0, glide:0, max:0, fx:0, fy:0}, tt=performance.now()/1000;
+  for (const k in FEEL){ const c=REG[k], w=clamp((700-Math.hypot(me.x-c.x, me.y-c.y))/400,0,1); if (!w) continue;
+    const z=FEEL[k]; sw+=w; a.pull+=w*z.pull; a.glide+=w*z.glide; a.max+=w*z.max; a.fx+=w*(z.fx||0); a.fy+=w*(z.fy||0);
+    if (z.gust){ a.fx+=w*z.gust*Math.sin(tt*.7+me.y*.004); a.fy+=w*z.gust*Math.sin(tt*.9+me.x*.003+1.7); } }
+  if (!sw) return f;
+  const m=Math.min(1,sw), n=1/sw;                          // 區域外照原本的手感，越靠近中心越像那一區
+  f.pull=lerp(f.pull, a.pull*n, m); f.glide=lerp(f.glide, a.glide*n, m); f.max=lerp(1, a.max*n, m); f.fx=a.fx*n*m; f.fy=a.fy*n*m;
+  return f;
+}
 function stepSpace(dt){
-  // steering: the body heads for the pointer (or finger, or keys); hovering something you can click holds it still
+  // 移動：往游標／手指／方向鍵去；停在可點的東西上時不動
   let dx=0, dy=0, sp=0;
-  if (dialogOpen()){                                      // a letter, note, receipt or lock is open: the body waits
+  if (dialogOpen()){                                      // 信、留言、收據、上鎖畫面開著時不動
   } else if (spIn.keys.size){ spIn.goto=null;
     if (spIn.keys.has('ArrowLeft')||spIn.keys.has('a')) dx-=1; if (spIn.keys.has('ArrowRight')||spIn.keys.has('d')) dx+=1;
     if (spIn.keys.has('ArrowUp')||spIn.keys.has('w')) dy-=1;   if (spIn.keys.has('ArrowDown')||spIn.keys.has('s')) dy+=1;
@@ -936,7 +975,7 @@ function stepSpace(dt){
   } else if (spIn.touch){
     const vx=spIn.x-spIn.ox, vy=spIn.y-spIn.oy, l=Math.hypot(vx,vy);
     if (l>8){ dx=vx/l; dy=vy/l; sp=clamp((l-8)/110,0,1); }
-  } else if (spIn.goto){                                  // flying to where you tapped, slowing as it arrives
+  } else if (spIn.goto){                                  // 點一下飛過去，快到時減速
     const gx=spIn.goto.x-me.x, gy=spIn.goto.y-me.y, d=Math.hypot(gx,gy);
     if (d<18) spIn.goto=null; else { dx=gx/d; dy=gy/d; sp=clamp(d/180,.25,1); }
   } else if (spIn.mouse && !spIn.paused){
@@ -944,7 +983,12 @@ function stepSpace(dt){
     if (d>1){ dx=(tx-me.x)/d; dy=(ty-me.y)/d; sp=clamp((d-36)/240,0,1); }
   }
   const MAX = spIn.touch ? 210 : (W<700 ? 300 : 460);
-  me.vx = lerp(me.vx, dx*sp*MAX, Math.min(1,dt*2.6)); me.vy = lerp(me.vy, dy*sp*MAX, Math.min(1,dt*2.6));
+  // 手想去的速度是拉力，身體慢慢跟上；alter 看的是手（wx, wy），所以它比你早一步
+  const feelNow=feel(), stillHold=spIn.paused || dialogOpen();
+  me.wx=dx*sp*MAX*feelNow.max; me.wy=dy*sp*MAX*feelNow.max;
+  const kv=Math.min(1, dt*(sp>0 ? feelNow.pull : stillHold ? 6 : feelNow.glide));
+  me.vx+=(me.wx-me.vx)*kv; me.vy+=(me.wy-me.vy)*kv;
+  if (!REDUCED && !stillHold){ const mv=Math.min(1, Math.hypot(me.vx,me.vy)/120); me.vx+=feelNow.fx*mv*dt; me.vy+=feelNow.fy*mv*dt; }   // 只在移動時被推，停下來就不漂
   { let nx=me.x+me.vx*dt, ny=me.y+me.vy*dt;
     if (!inSecret){
       ny=clamp(ny,-WORLD,WORLD);
@@ -958,11 +1002,11 @@ function stepSpace(dt){
     }
     me.x=nx; me.y=ny; }
   if (PRESS.boing>0) PRESS.boing=Math.max(0,PRESS.boing-dt*3);
-  reveal = lerp(reveal, inSecret ? 1 : 0, Math.min(1, dt*(inSecret ? 1.6 : 3)));   // the paper only shows itself once you're through
+  reveal = lerp(reveal, inSecret ? 1 : 0, Math.min(1, dt*(inSecret ? 1.6 : 3)));   // 穿過牆畫紙才出現
   me.r = lerp(me.r, 24*sc, Math.min(1,dt*2));
   cam.x = lerp(cam.x, me.x, Math.min(1,dt*2.4)); cam.y = lerp(cam.y, me.y, Math.min(1,dt*2.4));
 
-  if (REDUCED && SB.settled){                        // bodies keep the shape they had when you arrived; links still notice you
+  if (REDUCED && SB.settled){                        // 團塊保持原狀，連結還是會感應
     for (const b of SB) if (b.type==='link') b.link.near = Math.hypot(me.x-b.x, me.y-b.y) < (b.link.hidden ? 120 : 190);
     return;
   }
@@ -980,7 +1024,7 @@ function stepSpace(dt){
         else if (d<R0*2.6){ const k=noise(b.seed*37+o.seed*11, t*.035)*11; ax+=ox/d*k; ay+=oy/d*k; } }
       const ex=b.x-b.cx, ey=b.y-b.cy, e=Math.hypot(ex,ey)/((fl?300:250)*Math.max(sc,.8));
       if (e>1){ ax-=ex/(Math.hypot(ex,ey)||1)*(e-1)*60; ay-=ey/(Math.hypot(ex,ey)||1)*(e-1)*60; }
-      const rg=480*sc; if (md<rg){ const f=(fl?42:18)*(1-md/rg); ax+=mdx/md*f; ay+=mdy/md*f; }   // they come to you; flesh merges with you
+      const rg=480*sc; if (md<rg){ const f=(fl?42:18)*(1-md/rg); ax+=mdx/md*f; ay+=mdy/md*f; }   // 靠過來；肉會融在一起
       damp = fl ? .9 : 1.3;
       b.vx+=ax*dt; b.vy+=ay*dt; const k=Math.exp(-dt*damp); b.vx*=k; b.vy*=k;
       const s=Math.hypot(b.vx,b.vy), cap=fl?64:34; if (s>cap){ b.vx*=cap/s; b.vy*=cap/s; }
@@ -1023,7 +1067,7 @@ function stepSpace(dt){
       const c = clamp(1-md/(700*audioScale()), 0, 1);
       b.x = b.cx + Math.sin(t*.37+b.seed*6)*5; b.y = b.cy + Math.cos(t*.29+b.seed*4)*5;
       tr = (3 + 11*c*c + Math.sin(t*1.3+b.seed*6)*1.2*(.3+c)) * Math.max(sc,.8);
-    } else {                                        // link
+    } else {                                        // 連結
       const near = md < (b.link.hidden ? 120 : 190);
       b.link.near = near;
       const tx=b.cx+Math.sin(t*.6+b.seed*6)*8, ty=b.cy+Math.cos(t*.5+b.seed*5)*8;
@@ -1130,35 +1174,35 @@ function setupSpaceGL(){
     gl.uniform1i(U2['uV'+j],2+j); VIDEOS[j].tex=tx;
   }
   gl.activeTexture(gl.TEXTURE0);
-  const GLASS = {edge:[.075,.325,.265], core:[.115,.385,.320], rim:[.20,.36,.33], halo:[.010,.030,.025]};   // rain on the green night: clear water, a little lighter than what's behind it
-  const HAZE  = {edge:[.25,.36,.32], core:[.60,.66,.62], rim:[0,0,0], halo:[0,0,0]};                          // smoke: a pale haze, never a stain
+  const GLASS = {edge:[.075,.325,.265], core:[.115,.385,.320], rim:[.20,.36,.33], halo:[.010,.030,.025]};   // 雨在綠底上：比背景淡一點的透明水
+  const HAZE  = {edge:[.25,.36,.32], core:[.60,.66,.62], rim:[0,0,0], halo:[0,0,0]};                          // 煙：淡霧
   const pack = key => { const a=new Float32Array(18); ['光','雨','肉','煙','鏡'].forEach((s,i)=>a.set(s==='雨'?GLASS[key]:s==='煙'?HAZE[key]:LOOK[s][key],i*3)); a.set(NEUTRAL[key],15); return a; };
   gl.uniform3fv(U2.kE,pack('edge')); gl.uniform3fv(U2.kC,pack('core')); gl.uniform3fv(U2.kR,pack('rim')); gl.uniform3fv(U2.kH,pack('halo'));
   gl.uniform3f(U2.uBg,14/255,73/255,57/255);   // #0E4939
   gl.useProgram(prog1);
   seedSpace();
-  for (let i=0;i<240;i++){ t+=1/30; stepSpace(1/30); }   // the space is already alive when you arrive
+  for (let i=0;i<240;i++){ t+=1/30; stepSpace(1/30); }   // 進湖之前就先跑起來
   SB.settled = true;
 }
 let actx = null;
 function wakeRoomSound(){
   if (ROOM_SOUND.el) return;
   const el=new Audio(); el.src=ROOM_SOUND.src; el.preload='none'; el.crossOrigin='anonymous'; ROOM_SOUND.el=el;
-  el.preservesPitch=false; el.mozPreservesPitch=false; el.webkitPreservesPitch=false;   // slowed down, it also drops in pitch: a record under a finger
+  el.preservesPitch=false; el.mozPreservesPitch=false; el.webkitPreservesPitch=false;   // 變慢時音高也掉，像手指壓住唱片
   if (ROOM_SOUND.at) el.addEventListener('loadedmetadata',()=>{ try{ el.currentTime=ROOM_SOUND.at; }catch(e){} }, {once:true});
-  el.volume=0; el.muted=true;                            // a plain element: phones ignore its volume, so it is born muted; only being in the room un-mutes it (its fade lives in the file itself)
+  el.volume=0; el.muted=true;                            // 一般 audio 元素：手機不吃 volume，所以一建立就靜音，只有在密室才打開（淡出做在檔案裡）
   el.addEventListener('ended',()=>{ ROOM_SOUND.done=true; });
   const p=el.play(); if (p && p.then) p.then(()=>el.pause()).catch(()=>{}); else el.pause();
 }
 function wakeAudio(){
   try{ if (!actx){ const AC = window.AudioContext||window.webkitAudioContext; if (AC) actx = new AC(); }
        if (actx && actx.state!=='running' && actx.state!=='closed') actx.resume();
-       if (actx){ const b=actx.createBuffer(1,1,22050), z=actx.createBufferSource(); z.buffer=b; z.connect(actx.destination); z.start(0); } }catch(e){ actx=null; }   // a silent blip: the old iOS unlock
+       if (actx){ const b=actx.createBuffer(1,1,22050), z=actx.createBufferSource(); z.buffer=b; z.connect(actx.destination); z.start(0); } }catch(e){ actx=null; }   // 無聲短音：舊 iOS 的解鎖法
   wakeRoomSound();
 }
 let master=null, masterGain=null, soundOn=true;
 try{ soundOn = localStorage.getItem('sound')!=='off'; }catch(e){}
-function out(){                                  // every sound goes: its own gain → one master switch → a soft limiter → speakers
+function out(){                                  // 每個聲音：自己的 gain，總開關，limiter，喇叭
   if (!master){ master=actx.createDynamicsCompressor();
     master.threshold.value=-8; master.knee.value=8; master.ratio.value=4; master.attack.value=.005; master.release.value=.25;
     master.connect(actx.destination);
@@ -1169,7 +1213,7 @@ function setSound(on){
   soundOn=on; try{ localStorage.setItem('sound', on?'on':'off'); }catch(e){}
   if (masterGain) masterGain.gain.setTargetAtTime(on?1:0, actx.currentTime, .08);
   if (ROOM_SOUND.el && !ROOM_SOUND.g) ROOM_SOUND.el.muted=!on || !inSecret;
-  const b=$('#sp-sound'); if (b){ b.textContent = on ? 'sound on' : 'sound off'; b.setAttribute('aria-pressed', on?'true':'false'); }
+  const b=$('#sp-sound'); if (b){ b.textContent = on ? '有聲' : '靜音'; b.setAttribute('aria-pressed', on?'true':'false'); }
 }
 function makeVoice(buf, vol){
   const g=actx.createGain(); g.gain.value=0;
@@ -1205,7 +1249,7 @@ function loadFilmSound(V){
   if (V.buf){ V.voice=makeVoice(V.buf, V.vol); return; }
   fetch(V.asrc).then(r=>r.arrayBuffer()).then(decode).then(buf=>{ V.buf=buf; V.voice=makeVoice(buf, V.vol); }).catch(()=>{ V.aloading=false; });
 }
-/* films download one at a time, the one nearest to you first, so a slow phone connection isn't split five ways */
+/* 影片一次下載一支，最近的先，手機網路才不會被分成五份 */
 let preloaded=false, filmBusy=null; const filmQueue=[];
 function pumpFilms(){
   if (filmBusy || !filmQueue.length) return;
@@ -1214,7 +1258,7 @@ function pumpFilms(){
   const next=()=>{ if (filmBusy!==V) return; filmBusy=null; pumpFilms(); };
   V.el.addEventListener('canplaythrough',next,{once:true});
   V.el.addEventListener('error',next,{once:true});
-  setTimeout(next, 9000);                    // don't let one stuck film hold up the rest
+  setTimeout(next, 9000);                    // 一支卡住不要擋住其他
 }
 function preloadAll(){
   if (preloaded) return; preloaded=true;
@@ -1227,11 +1271,11 @@ function updateSound(){
   if (here) preloadAll();
   if (here && !alterPre){ alterPre=true; loadAlter(); }
   const viewR = Math.hypot(W,H)*.6 + 260;
-  for (const V of VIDEOS){                                   // films are always there; in view they play (silent); close by, you hear them
+  for (const V of VIDEOS){                                   // 影片一直都在：畫面內靜音播放，靠近才有聲音
     const d=Math.hypot(V.x-me.x, V.y-me.y);
     if (!V.el) continue;
     V.shown = V.ready;
-    V.inView = here && Math.hypot(V.x-cam.x, V.y-cam.y) < viewR && (!REDUCED || d < 560*A);   // reduced motion: a film only plays when you come to it
+    V.inView = here && Math.hypot(V.x-cam.x, V.y-cam.y) < viewR && (!REDUCED || d < 560*A);   // 減少動態：靠近才播
     if (V.inView && V.el.paused){ const p=V.el.play(); if (p && p.catch) p.catch(()=>{}); }
     if (!V.inView && !V.el.paused) V.el.pause();
     if (actx && !V.voice && !V.aloading) loadFilmSound(V);
@@ -1246,16 +1290,16 @@ function updateSound(){
     }
   }
   if (actx){ for (const S of [...SOUNDS, EDGE]) if (!S.voice && !S.loading && here) loadSound(S); }
-  // the room: its sound streams (it is long), plays once, fades out at its own end
+  // 密室的歌：串流、只播一次、結尾淡出
   const R0 = ROOM_SOUND;
-  { // the button in the room: hold it and the song drags, let go and it springs back
+  { // 密室按鈕：按住歌變慢，放開彈回
     const nowP=performance.now(), dP=Math.min(.1,(nowP-(PRESS.last||nowP))/1000); PRESS.last=nowP;
     PRESS.kick*=.86; PRESS.rate=lerp(PRESS.rate, (PRESS.held ? PRESS.to : 1)+PRESS.kick, PRESS.held ? .08 : .14);
     if (PRESS.held){ PRESS.sec+=dP; const sN=Math.round(PRESS.sec); if (sN!==VISIT.presses){ VISIT.presses=sN; visitDirty=true; } PRESS.say=sN ? sN+' 秒' : ''; }
-    // a phone drops the sound for a moment every time the speed is set: there it is set once at the press and once at the release
+    // 手機每設一次速度聲音會斷一下：只在按下和放開時各設一次
     const goal=PRESS.held ? PRESS.to : 1, dR=R0.el ? Math.abs(R0.el.playbackRate-PRESS.rate) : 0;
-    // only while the song is really playing in the room: on an iPhone, setting the speed of a paused song can start it
-    if (COARSE){ if (R0.el && !R0.el.paused && here && reveal>.3 && Math.abs(R0.el.playbackRate-goal)>.01){ try{ R0.el.playbackRate=goal; }catch(e){} } }   // phones stall a little at every change of speed: one change at the press, one at the release, straight away
+    // 歌真的在播才設速度：iPhone 對暫停中的歌設速度會讓它自己播起來
+    if (COARSE){ if (R0.el && !R0.el.paused && here && reveal>.3 && Math.abs(R0.el.playbackRate-goal)>.01){ try{ R0.el.playbackRate=goal; }catch(e){} } }   // 手機：按下一次、放開一次，馬上設
     else if (R0.el && !R0.el.paused && here && reveal>.3 && (dR>.012 || (dR>.005 && Math.abs(PRESS.rate-goal)<.012))){ try{ R0.el.playbackRate=clamp(PRESS.rate,.4,1.8); }catch(e){} }
   }
   if (R0.el && !R0.done){
@@ -1267,7 +1311,7 @@ function updateSound(){
     if (R0.g) R0.g.gain.setTargetAtTime(R0.v, actx.currentTime, .05); else R0.el.volume = clamp(R0.v,0,1);
     if (!inside && R0.v<.01 && !R0.el.paused) R0.el.pause();
   }
-  if (R0.el && !R0.g){                                        // outside the room the song is shut off outright (a phone ignores its volume): muted, paused, and held where it was
+  if (R0.el && !R0.g){                                        // 密室外：靜音、暫停、停在原處（手機不吃 volume）
     const inside = here && reveal>.3 && !R0.done, faded = R0.done || (R0.v||0)<.02, quiet = !soundOn || (!inside && faded);
     if (R0.el.muted!==quiet) R0.el.muted=quiet;
     if (!inside && faded){ const ct=R0.el.currentTime, moving = R0.ct!==undefined && ct>R0.ct+.02;
@@ -1276,7 +1320,7 @@ function updateSound(){
     else R0.ct=undefined;
   }
   if (here && reveal>.05 && performance.now()-GB.loaded > 60000) gbLoad();
-  for (const F of FRIENDS){                                   // friends' films load only once the room is showing
+  for (const F of FRIENDS){                                   // 朋友的影片等密室出現才載入
     if (!F.el && reveal>.05){ const el=document.createElement('video'); el.muted=true; el.loop=true; el.playsInline=true; el.setAttribute('playsinline',''); el.className='sp-film'; el.src=F.src; document.body.appendChild(el); F.el=el; }
     if (F.el){ const want=here && reveal>.05 && !REDUCED; if (want && F.el.paused){ const p=F.el.play(); if (p && p.catch) p.catch(()=>{}); } if (!want && !F.el.paused) F.el.pause(); }
   }
@@ -1286,7 +1330,7 @@ function updateSound(){
     if (!S.voice && !S.loading && d<1150*A && here) loadSound(S);
     if (S.voice){ const c=here ? clamp(1-d/(700*A),0,1) : 0; if (c>.4) seen('sounds', S.src); voiceAim(S.voice, Math.pow(c,1.6)*.85, clamp((S.x-me.x)/(420*A),-1,1)); }
   }
-  // the edge: past here there is nothing. you hear it before you reach it.
+  // 世界邊緣：還沒到就先聽到
   const room = inSecret ? 9999 : WORLD - Math.max(Math.abs(me.x), Math.abs(me.y));
   if (!EDGE.voice && !EDGE.loading && room<700 && here) loadSound(EDGE);
   if (EDGE.voice){
@@ -1309,7 +1353,7 @@ document.addEventListener('visibilitychange',()=>{
   else if (opened){ if (actx.state!=='running') actx.resume(); if (masterGain && soundOn) masterGain.gain.setTargetAtTime(1, actx.currentTime, .3); }
 });
 addEventListener('pageshow', e=>{ if (e.persisted) audioStale=true; });
-function rebuildAudio(){                                  // phones can come back from another tab with the audio silently dead: start it again
+function rebuildAudio(){                                  // 手機從別的分頁回來，聲音可能已經死掉：重開
   const old=actx; actx=null; master=null; masterGain=null;
   for (const S of [...SOUNDS, EDGE]){ if (S.voice) voiceStop(S.voice); S.voice=null; S.loading=false; }
   for (const V of VIDEOS){ if (V.voice) voiceStop(V.voice); V.voice=null; V.aloading=false; }
@@ -1322,7 +1366,7 @@ function audioGesture(){
   else if (!actx || actx.state!=='running') wakeAudio();
   audioStale=false;
   if (actx && masterGain && soundOn) masterGain.gain.setTargetAtTime(1, actx.currentTime, .3);
-  const R0=ROOM_SOUND;                                        // in the room, a touch is also what lets a phone un-mute and start the song
+  const R0=ROOM_SOUND;                                        // 在密室裡，觸碰也負責讓手機解除靜音、開始播歌
   if (R0.el && !R0.g && !R0.done && view==='space' && reveal>.3){ R0.el.muted=!soundOn; if (R0.el.paused){ const p=R0.el.play(); if (p && p.catch) p.catch(()=>{}); } }
 }
 const ripples = [], rarr = new Float32Array(24); let ripT = 0, idleT = 1.2;
@@ -1342,7 +1386,7 @@ function drawSpace(){
   near.length=0;
   const vx0=cam.x-W/2-260, vx1=cam.x+W/2+260, vy0=cam.y-H/2-260, vy1=cam.y+H/2+260;
   for (const b of SB) if (b.r>.5 && b.x>vx0 && b.x<vx1 && b.y>vy0 && b.y<vy1) near.push(b);
-  if (AL.phase==='mirror' && AL.r>.5 && AL.px>vx0 && AL.px<vx1 && AL.py>vy0 && AL.py<vy1) near.push(AL.body={x:AL.px, y:AL.py, r:AL.r, k:10});   // alter, once it is at the mirror, is a body in the lake like you
+  if (AL.phase==='mirror' && AL.r>.5 && AL.px>vx0 && AL.px<vx1 && AL.py>vy0 && AL.py<vy1) near.push(AL.body={x:AL.px, y:AL.py, r:AL.r, k:10});   // alter 到鏡子後變成湖裡的一團
   if (near.length>47){ near.sort((a,b)=>Math.hypot(a.x-cam.x,a.y-cam.y)-Math.hypot(b.x-cam.x,b.y-cam.y)); near.length=47; }
   sarr.fill(0);
   const sx=x=>(x-cam.x+W/2)/PX, sy=y=>(H-(y-cam.y+H/2))/PX;
@@ -1372,15 +1416,13 @@ function drawSpace(){
 }
 
 
-/* ───────────── BEHIND THE WALL ─────────────
-   a sheet of drawing paper, the way a primary-school art class would fill it:
-   wobbly crayon lines in every colour, very ugly cats, hamsters, a koala, flowers, grass, a sun. */
+/* 牆後：畫紙 */
 const dcv = $('#doodle'), dctx = dcv.getContext('2d');
 const CRAYON = ['#e8473d','#f39a2b','#f4c430','#4fb35a','#3a7bd5','#8e5cc2','#f27ab0','#8a5a3b','#2b2b2b','#18a3a3'];
-let rs = 7;                                              // seeded, so the drawing is the same every visit
+let rs = 7;                                              // 固定種子，每次畫出來一樣
 const rnd = (a=0,b=1) => { rs=(rs*16807)%2147483647; return a+(rs/2147483647)*(b-a); };
 const pick = a => a[Math.floor(rnd(0,a.length))];
-const DOODLES = [];                                      // each: {col, w, paths:[ [ [x,y]... ] x3 variants ], fill?}
+const DOODLES = [];                                      // 每個：{col, w, paths:[三種抖動版本], fill?}
 function wob(pts, amt){ return [0,1,2].map(v=>pts.map(([x,y],i)=>[x+Math.sin(i*1.7+v*2.1+x*.05)*amt+rnd(-amt,amt)*.6, y+Math.cos(i*1.3+v*1.7+y*.05)*amt+rnd(-amt,amt)*.6])); }
 function circ(cx,cy,rx,ry,n=22,over=1.12){ const p=[]; const a0=rnd(0,6.28); for(let i=0;i<=n*over;i++){ const a=a0+i/n*6.283, k=1+rnd(-.08,.08); p.push([cx+Math.cos(a)*rx*k, cy+Math.sin(a)*ry*k]); } return p; }
 function line(x1,y1,x2,y2,n=6){ const p=[]; for(let i=0;i<=n;i++) p.push([x1+(x2-x1)*i/n, y1+(y2-y1)*i/n]); return p; }
@@ -1388,10 +1430,10 @@ function scrib(cx,cy,r,dens=9){ const p=[]; const ang=rnd(0,3.14); for(let i=0;i
     const ux=Math.cos(ang), uy=Math.sin(ang); p.push([cx+ux*t-uy*ex*(i%2?1:-1)+rnd(-6,6), cy+uy*t+ux*ex*(i%2?1:-1)+rnd(-6,6)]); } return p; }
 function add(col, w, pts, amt=2.4, alpha=1){ DOODLES.push({col, w, alpha, paths:wob(pts,amt)}); }
 function cat(x,y,s){ const c=pick(CRAYON);
-  add(pick(CRAYON),3,scrib(x,y+s*.9,s*.8,11),3,.55);                                    // coloured in, outside the lines
+  add(pick(CRAYON),3,scrib(x,y+s*.9,s*.8,11),3,.55);                                    // 塗色，塗出線外
   add(c,5,circ(x,y,s*.62,s*.55)); add(c,5,circ(x+rnd(-6,6),y+s*1.0,s*.75,s*.55));
   add(c,5,[[x-s*.55,y-s*.25],[x-s*.45,y-s*.95],[x-s*.12,y-s*.5]]); add(c,5,[[x+s*.15,y-s*.52],[x+s*.5,y-s*.9],[x+s*.56,y-s*.2]]);
-  add('#2b2b2b',7,circ(x-s*.22,y-s*.05,4,4,8)); add('#2b2b2b',4,circ(x+s*.22,y-s*.02,9,7,10));          // one eye bigger. obviously
+  add('#2b2b2b',7,circ(x-s*.22,y-s*.05,4,4,8)); add('#2b2b2b',4,circ(x+s*.22,y-s*.02,9,7,10));          // 一隻眼睛比較大
   add('#e8473d',4,[[x-s*.12,y+s*.18],[x-s*.05,y+s*.26],[x,y+s*.17],[x+s*.06,y+s*.27],[x+s*.13,y+s*.16]]);
   for (const k of [-1,1]) for (const j of [-1,0,1]) add('#2b2b2b',2,line(x+k*s*.25,y+s*.15+j*6,x+k*s*.95,y+s*.08+j*16,3));
   add(c,5,[[x+s*.7,y+s*1.1],[x+s*1.2,y+s*.9],[x+s*1.25,y+s*.45],[x+s*1.0,y+s*.35],[x+s*1.05,y+s*.6]]); }
@@ -1400,7 +1442,7 @@ function hamster(x,y,s){ const c=pick(['#f39a2b','#8a5a3b','#f4c430']);
   add('#8a5a3b',5,circ(x,y,s,s*.78)); add('#8a5a3b',4,circ(x-s*.55,y-s*.68,s*.22,s*.2,10)); add('#8a5a3b',4,circ(x+s*.5,y-s*.72,s*.2,s*.22,10));
   add('#f27ab0',4,circ(x-s*.55,y+s*.05,s*.2,s*.16,10)); add('#f27ab0',4,circ(x+s*.52,y+s*.07,s*.18,s*.17,10));
   add('#2b2b2b',7,circ(x-s*.28,y-s*.2,3,4,8)); add('#2b2b2b',7,circ(x+s*.3,y-s*.24,4,3,8)); add('#2b2b2b',4,circ(x,y,5,4,8));
-  add('#4fb35a',4,circ(x+s*1.1,y+s*.5,s*.18,s*.28,10)); }                                  // a sunflower seed, green, because why not
+  add('#4fb35a',4,circ(x+s*1.1,y+s*.5,s*.18,s*.28,10)); }                                  // 綠色的葵花子
 function koala(x,y,s){ const g='#7d8790';
   add('#9aa6af',3,scrib(x,y,s*.9,13),3,.5);
   add(g,5,circ(x-s*.9,y-s*.55,s*.45,s*.45)); add(g,5,circ(x+s*.92,y-s*.5,s*.48,s*.44)); add('#f27ab0',4,circ(x-s*.9,y-s*.55,s*.22,s*.22,12)); add('#f27ab0',4,circ(x+s*.92,y-s*.5,s*.2,s*.24,12));
@@ -1442,24 +1484,23 @@ function buildDoodles(){
   for (let i=0;i<10;i++){ const x=X+rnd(60,1420), y=Y+rnd(-640,640); add(pick(CRAYON),rnd(3,6),line(x,y,x+rnd(-140,140),y+rnd(-60,60),5),5); }
 }
 const LETTER = {x:0, y:0, near:false};
-const ROOM_SOUND = {src:'audio/room.m4a', vol:.8, done:false};   // plays once while you're in the room, fades out at its end, never repeats
-const FRIENDS = [                                                // her own clips: shape-shifting crayon frames that float around the paper
-  {src:'egg/f1.mp4', x:420,  y:-470},     // ducks
-  {src:'egg/f2.mp4', x:900,  y:-420},     // water buffalo
-  {src:'egg/f3.mp4', x:1340, y:-170},     // a window
-  {src:'egg/f4.mp4', x:650,  y:210},      // sunset, driving
+const ROOM_SOUND = {src:'audio/room.m4a', vol:.8, done:false};   // 在密室裡播一次，結尾淡出，不重播
+const FRIENDS = [                                                // 短片：在畫紙上飄、會變形的蠟筆框
+  {src:'egg/f1.mp4', x:420,  y:-470},     // 鴨子
+  {src:'egg/f2.mp4', x:900,  y:-420},     // 水牛
+  {src:'egg/f3.mp4', x:1340, y:-170},     // 窗
+  {src:'egg/f4.mp4', x:650,  y:210},      // 開車時的夕陽
 ];
-const DRAWN = [                                                  // her drawings, cut out of the paper (h = height in the world)
-  {src:'egg/noway.png',    x:-130, y:-160, h:150, outside:true},  // stands on the lake, by the gap
+const DRAWN = [                                                  // 畫，剪下來貼在紙上（h＝世界裡的高度）
+  {src:'egg/noway.png',    x:-130, y:-160, h:150, outside:true},  // 立在湖上，缺口旁
   {src:'egg/claude.png',   x:300,  y:110,  h:150},
   {src:'egg/yvette.png',   x:1420, y:340,  h:175},
   {src:'egg/catghost.png', x:880,  y:330,  h:145, float:true},
-  {src:'egg/capybara.png', x:450,  y:-250, h:110, race:true, span:900},   // racing, of course
-  {src:'egg/puffer.png',   x:215,  y:-330, h:120, puff:true},               // puffs up now and then
+  {src:'egg/capybara.png', x:450,  y:-250, h:110, race:true, span:900},   // 賽跑的水豚
+  {src:'egg/puffer.png',   x:215,  y:-330, h:120, puff:true},               // 偶爾鼓起來
 ];
 const PRESS = {x:0, y:0, n:0, eye:{x:0,y:0}, say:'', boing:0, held:false, rate:1, to:.6, kick:0, sec:0, last:0};
-/* the guestbook: short notes from visitors, written onto the paper for whoever comes next.
-   (Supabase: anyone can read and add; only Yvette can remove, from her dashboard) */
+/* 留言板（Supabase）：任何人可讀可寫，不能改不能刪，要刪從後台 */
 const GB = {url:'https://kpkuxfuzjjjjiohtwduz.supabase.co/rest/v1/guestbook', key:'sb_publishable_2rrjX-kwiMktss-DguJwSg_Ba8vhABx',
             notes:[], loaded:-1e9, busy:false, area:{x0:0,x1:0,y0:0,y1:0}, pen:{x:0,y:0}};
 const gbHeaders = extra => Object.assign({apikey:GB.key, Authorization:'Bearer '+GB.key}, extra||{});
@@ -1474,21 +1515,21 @@ function gbSend(body){
     .then(r=>{ if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(rows=>{ const n=rows && rows[0]; if (n) GB.notes.unshift(n); return n; });
 }
-const CRACK = [];                                        // from outside: a few crayon marks leaking through the gap, nothing more
+const CRACK = [];                                        // 從外面只看得到缺口漏出的幾筆蠟筆
 function buildCrack(){ const c=['#e8473d','#f4c430','#3a7bd5','#f27ab0','#4fb35a'];
   for (let i=0;i<6;i++){ const y=GAP.y0+18+i*(GAP.y1-GAP.y0-36)/5, x=WORLD+rnd(-2,10);
     CRACK.push({crack:true, col:c[i%c.length], w:rnd(3,5), alpha:.9, paths:wob(line(x,y,x+rnd(14,30),y+rnd(-10,10),3),2)}); } }
-const SHAPES = (()=>{                                       // star, heart, flower, cloud, blob: same number of points so one can melt into the next
+const SHAPES = (()=>{                                       // 星、心、花、雲、一團：點數相同才能互相變形
   const N=60;
   const polar=f=>Array.from({length:N},(_,i)=>{ const a=i/N*6.283-Math.PI/2, r=f(a); return [Math.cos(a)*r, Math.sin(a)*r]; });
   const heart=Array.from({length:N},(_,i)=>{ const t=i/N*6.283; return [16*Math.pow(Math.sin(t),3)/17, -(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))/17]; });
   return [ polar(a=>.5+.5*Math.pow(Math.abs(Math.cos(a*2.5)),2.2)), heart, polar(a=>.72+.28*Math.abs(Math.sin(a*3))), polar(a=>.82+.12*Math.sin(a*5)+.06*Math.sin(a*9)), polar(a=>.9+.1*Math.sin(a*2)) ];
 })();
 function morph(phase, R, v){
-  const n=SHAPES.length, i=Math.floor(phase)%n, j=(i+1)%n, f=phase%1, e=f<.6?0:sstep(.6,1,f);   // hold a shape, then melt into the next
+  const n=SHAPES.length, i=Math.floor(phase)%n, j=(i+1)%n, f=phase%1, e=f<.6?0:sstep(.6,1,f);   // 停一下再變成下一個
   return SHAPES[i].map(([x,y],q)=>{ const [x2,y2]=SHAPES[j][q]; const w=1+Math.sin(q*1.3+v*2)*.03; return [lerp(x,x2,e)*R*w, lerp(y,y2,e)*R*w]; });
 }
-function crayonBlob(x,y,rx,ry,line,fill,v,k,wid){        // a wobbly closed crayon shape, coloured in with zigzags that miss the edges
+function crayonBlob(x,y,rx,ry,line,fill,v,k,wid){        // 抖動的封閉蠟筆形狀，鋸齒塗色、塗出邊
   const pts=[]; for (let j=0;j<=26;j++){ const a=j/24*6.283+v*.4, w=1+Math.sin(a*3+v*2.3)*.07+Math.sin(a*5+v)*.04; pts.push([x+Math.cos(a)*rx*w, y+Math.sin(a)*ry*w]); }
   dctx.save(); dctx.globalAlpha*=.55; dctx.strokeStyle=fill; dctx.lineWidth=3*k; dctx.beginPath();
   for (let j=0;j<14;j++){ const tt=(j/13-.5)*2, xx=x+tt*rx*1.05, h=Math.sqrt(Math.max(0,1-tt*tt))*ry*1.08+((j+v)%3-1)*3; j%2?dctx.lineTo(xx+3,y-h):dctx.lineTo(xx-3,y+h); }
@@ -1497,7 +1538,7 @@ function crayonBlob(x,y,rx,ry,line,fill,v,k,wid){        // a wobbly closed cray
 }
 const messyCache=new Map();
 if (document.fonts){ document.fonts.load('24px "Huninn"','按我給你的信').then(()=>messyCache.clear()).catch(()=>{}); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone',()=>messyCache.clear()); }
-function messyImg(text, size, col, v){                       // a child's handwriting: letters lean, jump, change size, and their strokes wobble
+function messyImg(text, size, col, v){                       // 小孩的字：歪、跳、大小不一、筆畫抖
   const key=text+'|'+size.toFixed(1)+'|'+col+'|'+v; if (messyCache.has(key)) return messyCache.get(key);
   const chars=[...text], pad=size*.8, H=Math.ceil(size*2.4), cv2=document.createElement('canvas'); cv2.width=Math.ceil(chars.length*size*1.3+pad*2); cv2.height=H;
   const c2=cv2.getContext('2d'); let cx=pad;
@@ -1528,15 +1569,16 @@ function drawDoodles(){
   const d=Math.min(devicePixelRatio||1,2);
   if (dcv.width!==Math.round(W*d)){ dcv.width=Math.round(W*d); dcv.height=Math.round(H*d); }
   dctx.setTransform(1,0,0,1,0,0); dctx.clearRect(0,0,dcv.width,dcv.height);
-  if (cam.x+W/2 < SECRET.x0-320 || view!=='space') return;   // only draws when the wall is on screen
-  const v=REDUCED ? 0 : Math.floor(t*4)%3;                    // the lines 'boil', like a hand-drawn animation
+  if (cam.x+W/2 < SECRET.x0-320 || view!=='space') return;   // 牆在畫面內才畫
+  const v=REDUCED ? 0 : Math.floor(t*4)%3;                    // 線條像手繪動畫一樣抖
   dctx.setTransform(d,0,0,d,(W/2-cam.x)*d,(H/2-cam.y)*d);
   dctx.lineCap='round'; dctx.lineJoin='round';
   const k=Math.max(sc,.8);
-  for (const D of DRAWN) if (D.outside && D.img.complete && D.img.naturalWidth) drawDrawn(D, v, k, 1);   // the sign is on this side of the wall
+  for (const D of DRAWN) if (D.outside && D.img.complete && D.img.naturalWidth) drawDrawn(D, v, k, 1);   // 牌子在牆的這一側
   if (reveal>.01){
-    // the useless thing: every press makes one cat's big eye bigger — coloured in with crayon, like the rest
-    const er=9+clamp(Math.abs(1-PRESS.rate)/.45,0,1)*23;        // the cat's eye widens as the song slows dctx.globalAlpha=reveal*.9;
+    // 按鈕旁的貓：歌越慢眼睛越大
+    const er=9+clamp(Math.abs(1-PRESS.rate)/.45,0,1)*23;        // 歌越慢，貓眼越大
+    dctx.globalAlpha=reveal*.9;
     crayonBlob(PRESS.eye.x, PRESS.eye.y, er, er*.85, '#2b2b2b', '#2b2b2b', v, k, 7);
     if (er>14){ dctx.fillStyle='#f3ecd9'; dctx.beginPath(); dctx.arc(PRESS.eye.x-er*.32,PRESS.eye.y-er*.3,er*.2,0,6.283); dctx.fill(); }
   }
@@ -1545,24 +1587,24 @@ function drawDoodles(){
     const a = o.crack ? 1 : reveal;
     const pts=o.paths[v]; dctx.strokeStyle=o.col; dctx.globalAlpha=o.alpha*.9*a; dctx.lineWidth=o.w*k;
     dctx.beginPath(); pts.forEach(([x,y],i)=> i?dctx.lineTo(x,y):dctx.moveTo(x,y)); dctx.stroke();
-    dctx.globalAlpha=o.alpha*.35*a; dctx.lineWidth=o.w*k*.55; dctx.beginPath(); pts.forEach(([x,y],i)=> i?dctx.lineTo(x+1.6,y-1.2):dctx.moveTo(x+1.6,y-1.2)); dctx.stroke();   // waxy second pass
+    dctx.globalAlpha=o.alpha*.35*a; dctx.lineWidth=o.w*k*.55; dctx.beginPath(); pts.forEach(([x,y],i)=> i?dctx.lineTo(x+1.6,y-1.2):dctx.moveTo(x+1.6,y-1.2)); dctx.stroke();   // 第二層蠟感
   }
   if (reveal>.01){
-    // the button itself: a wobbly crayon circle, coloured in outside the lines, and its words, written shakily
+    // 按鈕：抖動的蠟筆圓，塗出線外，字寫得歪歪的
     dctx.globalAlpha=reveal; const pb=(PRESS.boing>0 ? 1-Math.sin(PRESS.boing*Math.PI)*.18 : 1)*clamp(1-(1-PRESS.rate)*.4,.8,1.2);
     crayonBlob(PRESS.x, PRESS.y, 50*k*pb, 46*k*pb, '#e8473d', '#f4c430', v, k, 10);
     shaky('按住', PRESS.x, PRESS.y+2, 26*k, '#c0392b', v, 1);
     if (PRESS.say) shaky(PRESS.say, PRESS.x, PRESS.y+80*k, 19*k, '#3a7bd5', v, 1);
-    for (const n of GB.notes){                                  // what other people left here
+    for (const n of GB.notes){                                  // 別人留的話
       const nx=lerp(GB.area.x0,GB.area.x1,n.x), ny=lerp(GB.area.y0,GB.area.y1,n.y);
       if (Math.abs(nx-cam.x)>W/2+300 || Math.abs(ny-cam.y)>H/2+60) continue;
       shaky(n.body, nx, ny, 21*k, CRAYON[(n.id*7)%CRAYON.length], v, 1);
     }
     if (reveal>.5 && Math.hypot(me.x-GB.pen.x, me.y-GB.pen.y) < 260) shaky('寫一句話 ✎', GB.pen.x, GB.pen.y, 21*k, '#8e5cc2', v, 1);
     if (reveal>.5 && Math.hypot(me.x-LETTER.x, me.y-LETTER.y) < 170) shaky('給你的信', LETTER.x+58, LETTER.y-12, 22*k, '#c0392b', v, 0);
-    // her drawings
+    // 畫
     for (const D of DRAWN){ if (D.outside || !D.img.complete || !D.img.naturalWidth) continue; drawDrawn(D, v, k, reveal); }
-    // friends' films: inside a crayon shape that keeps turning into another shape
+    // 朋友的影片：放在一直變形的蠟筆框裡
     FRIENDS.forEach((F,i)=>{ if (!F.el || F.el.readyState<2) return;
       const bob=Math.sin(t*.7+i*2)*14, fx=F.wx+Math.sin(t*.31+i)*22, fy=F.wy+bob, R=95*k;
       const pts=morph(t*.33+i*1.7, R, v);
@@ -1570,7 +1612,7 @@ function drawDoodles(){
       const vw=F.el.videoWidth||1, vh=F.el.videoHeight||1, sc2=Math.max(2*R/vw,2*R/vh); dctx.drawImage(F.el,fx-vw*sc2/2,fy-vh*sc2/2,vw*sc2,vh*sc2); dctx.restore();
       dctx.globalAlpha=reveal*.95; dctx.strokeStyle=CRAYON[i%CRAYON.length]; dctx.lineWidth=5*k; dctx.beginPath(); pts.forEach(([x,y],j)=> j?dctx.lineTo(fx+x,fy+y):dctx.moveTo(fx+x,fy+y)); dctx.closePath(); dctx.stroke(); });
   }
-  if (reveal>.01){                                          // on paper, you are drawn in crayon too
+  if (reveal>.01){                                          // 在畫紙上，你也是蠟筆畫的
     const cols=['#e8473d','#f39a2b','#f4c430','#4fb35a','#3a7bd5','#8e5cc2'], R=me.r*1.3;
     dctx.lineWidth=4*k;
     for (let i=0;i<6;i++){ const a0=i/6*6.283+t*.6, a1=a0+1.25; dctx.strokeStyle=cols[i]; dctx.globalAlpha=.9*reveal; dctx.beginPath();
@@ -1581,32 +1623,30 @@ function drawDoodles(){
 }
 
 
-/* ───────────── THE RECEIPT ─────────────
-   Everything a visitor does is noted (in their own browser only, for this visit).
-   A strip of receipt paper grows down from the top of the screen as they go, wherever they are; tear it off any time. */
+/* 收據 */
 const VISIT = (()=>{ let v=null; try{ sessionStorage.removeItem('visit'); }catch(e){}
   return v || {start:Date.now(), poems:[], photos:[], sounds:[], films:[], links:[], secret:false, letter:false, notes:0, presses:0, dist:0, path:[], torn:0, no:Math.floor(100000+Math.random()*899999)}; })();
 let visitDirty=false;
 function seen(kind, id){ const a=VISIT[kind]; if (!a.includes(id)){ a.push(id); visitDirty=true; printTick(); } }
-function visitSave(){}                                   // a visit lasts as long as the page: reload, and it is a new one
+function visitSave(){}                                   // 一次造訪＝這個頁面開著的時間；重新整理就是新的一次
 const visitItems = () => (VISIT.alter||0)+(VISIT.more?1:0)+VISIT.poems.length+VISIT.photos.length+VISIT.sounds.length+VISIT.films.length+VISIT.links.length+(VISIT.secret?2:0)+(VISIT.letter?1:0)+VISIT.notes+Math.floor(VISIT.dist/3000);
 let lastPt=null;
-function visitTrack(dt){                                  // the route: a point whenever you've moved a little
+function visitTrack(dt){                                  // 路線：移動一點就記一點
   if (view!=='space') return;
   if (lastPt){ const d=Math.hypot(me.x-lastPt.x, me.y-lastPt.y); VISIT.dist+=d; }
   lastPt={x:me.x,y:me.y};
   const P2=VISIT.path, q=P2[P2.length-1];
-  if (!q || Math.hypot(me.x-q[0], me.y-q[1])>60){ P2.push([Math.round(me.x),Math.round(me.y)]); if (P2.length>900) P2.splice(0,P2.length-900); visitDirty=true; }
+  if (!q || Math.hypot(me.x-q[0], me.y-q[1])>60){ P2.push([Math.round(me.x),Math.round(me.y),Math.round((Date.now()-VISIT.start)/100)/10]); if (P2.length>900) P2.splice(0,P2.length-900); visitDirty=true; }
   if (inSecret && !VISIT.secret){ VISIT.secret=true; visitDirty=true; printTick(); }
 }
-function printTick(){                                     // a receipt printer, very small: a few clicks of filtered noise
+function printTick(){                                     // 出單機聲：幾下濾過的雜訊
   if (!actx || !soundOn || view!=='space') return;
   try{ const n=actx.sampleRate*.12|0, b=actx.createBuffer(1,n,actx.sampleRate), d=b.getChannelData(0);
     for (let i=0;i<n;i++){ const ph=(i/actx.sampleRate*90)%1; d[i]=(Math.random()*2-1)*(ph<.35?1:.15)*(1-i/n); }
     const src=actx.createBufferSource(); src.buffer=b; const f=actx.createBiquadFilter(); f.type='bandpass'; f.frequency.value=3200; f.Q.value=1.2;
     const g=actx.createGain(); g.gain.value=.12; src.connect(f); f.connect(g); g.connect(out()); src.start(); }catch(e){}
 }
-/* the strip, hanging from the top edge of the screen: the screen is the till */
+/* 紙條：從畫面上緣垂下來 */
 const strip=document.createElement('button'); strip.className='sp-strip'; strip.setAttribute('aria-label','撕下收據');
 function stripLen(){ const n=visitItems()-VISIT.torn; return n<=0 ? 0 : Math.min(150, 14+n*9); }
 const SW=64, SH=200, sdpr=Math.min(2,devicePixelRatio||1), SC=document.createElement('canvas'); SC.width=SW*sdpr; SC.height=SH*sdpr; strip.appendChild(SC);
@@ -1616,7 +1656,7 @@ const grain=(()=>{ const c=document.createElement('canvas'); c.width=c.height=48
 let stripShown=0, stripClock=0, stripPrev=0;
 function stripRow(i){ let h=hashStr('r'+i+'.'+VISIT.no), x=0; const m=[]; const n=2+h%4;
   for (let k=0;k<n;k++){ h=Math.imul(h^(h>>>13),2246822507)>>>0; const w=2+h%6; if (x+w>15) break; m.push([x,w]); x+=w+2; } return m; }
-function feedStrip(){                                      // the paper comes out a few pixels at a time, like a printer feeding
+function feedStrip(){                                      // 一次吐幾個像素，像出紙
   const now=performance.now(), dt=Math.min(.1,(now-(stripPrev||now))/1000); stripPrev=now;
   const want=stripLen();
   if (want<stripShown || REDUCED) stripShown=want;
@@ -1626,7 +1666,7 @@ function feedStrip(){                                      // the paper comes ou
 function drawStrip(){
   const L=stripShown, g=sg; g.setTransform(sdpr,0,0,sdpr,0,0); g.clearRect(0,0,SW,SH); if (L<1) return;
   const cx=SW/2, w=20, N=Math.max(2,Math.ceil(L/2)), pts=[];
-  for (let i=0;i<=N;i++){ const sv=i/N*L, f=Math.pow(sv/150,1.4);           // pinned at the slot, loose at the end
+  for (let i=0;i<=N;i++){ const sv=i/N*L, f=Math.pow(sv/150,1.4);           // 出紙口固定，尾端鬆
     pts.push([cx + f*(7*Math.sin(t*1.1+sv*.04) + 2.5*Math.sin(t*2.6+sv*.11)), sv, Math.cos(t*.8+sv*.05)*Math.min(1,f*1.6)]); }
   const xAt=sv=>pts[Math.min(N,Math.round(sv/L*N))][0];
   g.beginPath(); pts.forEach(([x,y],i)=>i?g.lineTo(x-w/2,y):g.moveTo(x-w/2,y));
@@ -1634,23 +1674,23 @@ function drawStrip(){
   for (let i=N;i>=0;i--) g.lineTo(pts[i][0]+w/2,pts[i][1]); g.closePath();
   g.save(); g.shadowColor='rgba(0,0,0,.45)'; g.shadowBlur=7; g.shadowOffsetX=4; g.shadowOffsetY=5; g.fillStyle='#efece3'; g.fill(); g.restore();
   g.save(); g.clip();
-  for (let i=0;i<N;i++){ const [x,y,sh]=pts[i], [x2,y2]=pts[i+1];                 // the paper twisting in the wind
+  for (let i=0;i<N;i++){ const [x,y,sh]=pts[i], [x2,y2]=pts[i+1];                 // 紙條隨風扭
     g.fillStyle = sh>0 ? `rgba(255,255,255,${(sh*.55).toFixed(3)})` : `rgba(45,38,26,${(-sh*.22).toFixed(3)})`;
     g.beginPath(); g.moveTo(x-w/2-2,y); g.lineTo(x+w/2+2,y); g.lineTo(x2+w/2+2,y2+.7); g.lineTo(x2-w/2-2,y2+.7); g.fill(); }
   g.globalAlpha=.9; g.fillStyle=g.createPattern(grain,'repeat'); g.fillRect(0,0,SW,SH); g.globalAlpha=1;
   const n=visitItems()-VISIT.torn;
-  for (let i=0;i<n;i++){ const sv=L-(14+i*9)+8; if (sv<6) continue; if (sv>L-6) break;     // a printed line per thing found, newest at the slot
-    const x0=xAt(sv)-w/2+3; g.fillStyle='rgba(43,42,39,.5)'; for (const [mx,mw] of stripRow(i)) g.fillRect(x0+mx, sv, mw, 1.6); }
-  let gr=g.createLinearGradient(0,0,0,13); gr.addColorStop(0,'rgba(0,0,0,.55)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,SW,13);   // out of the dark at the edge
-  if (L>30){ gr=g.createLinearGradient(0,L-9,0,L+4); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(45,38,26,.28)'); g.fillStyle=gr; g.fillRect(0,L-9,SW,14); }  // the end curling a little
+  for (let i=0;i<n;i++){ const sv=L-(14+i*9)+8; if (sv<6) continue; if (sv>L-6) break;     // 找到一樣印一行，最新的在出紙口
+    const x0=xAt(sv)-w/2+3; g.fillStyle=`rgba(43,42,39,${(.5*(.4+.6*(i+1)/n)).toFixed(3)})`; for (const [mx,mw] of stripRow(i)) g.fillRect(x0+mx, sv, mw, 1.6); }
+  let gr=g.createLinearGradient(0,0,0,13); gr.addColorStop(0,'rgba(0,0,0,.55)'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(0,0,SW,13);   // 從邊緣的暗處出來
+  if (L>30){ gr=g.createLinearGradient(0,L-9,0,L+4); gr.addColorStop(0,'rgba(0,0,0,0)'); gr.addColorStop(1,'rgba(45,38,26,.28)'); g.fillStyle=gr; g.fillRect(0,L-9,SW,14); }  // 尾端微捲
   g.restore();
   g.strokeStyle='rgba(43,42,39,.16)'; g.lineWidth=1; g.beginPath(); pts.forEach(([x,y],i)=>i?g.lineTo(x+w/2-.5,y):g.moveTo(x+w/2-.5,y)); g.stroke();
 }
 
-/* the receipt itself, drawn so it can be saved as one image (IG story size) */
+/* 收據本體：畫成一張圖，限動尺寸 */
 const RW=1080, RH=1920;
 function hashStr(s){ let h=2166136261; for (const c of s){ h^=c.codePointAt(0); h=Math.imul(h,16777619); } return h>>>0; }
-function collage(){                                       // up to ten lines, each taken from a poem this visitor read
+function collage(){                                       // 最多十行，只取這次讀過的詩
   const read=VISIT.poems.map(i=>P[i]).filter(Boolean); if (!read.length) return [];
   let seed=VISIT.no; const rnd2=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
   const pools=read.map(p=>p.content.split('\n').map(l=>l.trim()).filter(l=>l && !/^\d+\.?$/.test(l) && [...l].length<=22));
@@ -1658,17 +1698,17 @@ function collage(){                                       // up to ten lines, ea
   while (out2.length<want && guard++<200){ const pool=pools[k%pools.length]; k++; if (!pool.length) continue; const j=Math.floor(rnd2()*pool.length); const l=pool.splice(j,1)[0]; out2.push(l); if (pools.every(p=>!p.length)) break; }
   return out2;
 }
-function paperTex(w, h, seed){                            // crumpled-then-flattened paper: a height field of tents between cell borders, lit from one side
+function paperTex(w, h, seed){                            // 揉過再攤平的紙：格子間的高度場，單側打光
   const S=3, tw=Math.ceil(w/S), th=Math.ceil(h/S), Hf=new Float32Array(tw*th);
   const hash=(x,y,o)=>{ let k=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(o+seed,2147483647); k=Math.imul(k^(k>>>13),1274126177); return ((k^(k>>>16))>>>0)/4294967296; };
-  const OCT=[[70,1],[30,.55],[13,.28]];                   // cell size in low-res px, strength
+  const OCT=[[70,1],[30,.55],[13,.28]];                   // 格子大小（低解析 px）、強度
   for (let py=0;py<th;py++) for (let px=0;px<tw;px++){
     let v=0;
     for (let o=0;o<3;o++){ const [cs,amp]=OCT[o], gx=px/cs+o*17.3, gy=py/cs+o*9.1, cx=Math.floor(gx), cy=Math.floor(gy);
       let d1=1e9, d2=1e9, id=0;
       for (let j=-1;j<=1;j++) for (let i=-1;i<=1;i++){ const X=cx+i, Y=cy+j, fx=X+hash(X,Y,o*3), fy=Y+hash(X,Y,o*3+1), d=(gx-fx)**2+(gy-fy)**2;
         if (d<d1){ d2=d1; d1=d; id=hash(X,Y,o*3+2); } else if (d<d2) d2=d; }
-      const e=Math.sqrt(d2)-Math.sqrt(d1);                 // 0 on a crease, growing toward the middle of a facet
+      const e=Math.sqrt(d2)-Math.sqrt(d1);                 // 摺痕上是 0，往面中央變大
       v+=amp*cs*Math.min(e,.6)*(id<.5?1:-1)*.5; }
     Hf[py*tw+px]=v; }
   const im=new ImageData(tw,th), D=im.data, lx=-.55, ly=-.83;
@@ -1682,13 +1722,13 @@ function paperTex(w, h, seed){                            // crumpled-then-flatt
   g.imageSmoothingEnabled=true; g.imageSmoothingQuality='high'; g.drawImage(lo,0,0,w,h);
   return c;
 }
-function igMark(g, x, y, s, col){                           // the Instagram glyph, outline only, drawn in ink
+function igMark(g, x, y, s, col){                           // IG 標誌，只畫外框
   g.save(); g.strokeStyle=col; g.fillStyle=col; g.lineWidth=s*.09;
   const r=s*.28; g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+s,y,x+s,y+s,r); g.arcTo(x+s,y+s,x,y+s,r); g.arcTo(x,y+s,x,y,r); g.arcTo(x,y,x+s,y,r); g.closePath(); g.stroke();
   g.beginPath(); g.arc(x+s/2,y+s/2,s*.22,0,6.283); g.stroke();
   g.beginPath(); g.arc(x+s*.76,y+s*.24,s*.06,0,6.283); g.fill(); g.restore();
 }
-function igLine(g, cx, y, font, col, s){                     // [glyph] yve.ha.x1, centred on cx, baseline y
+function igLine(g, cx, y, font, col, s){                     // 標誌和 yve.ha.x1，以 cx 置中、y 為基線
   g.font=font; const w=g.measureText(IG_HANDLE).width, gap=s*.4, x0=cx-(s+gap+w)/2;
   igMark(g, x0, y-s*.82, s, col); g.fillStyle=col; g.textAlign='left'; g.fillText(IG_HANDLE, x0+s+gap, y);
 }
@@ -1700,13 +1740,13 @@ function drawReceipt(){
   const L=86, R=RWd-86, C=RWd/2; let y=170;
   const text=(s,x,yy,font,col,align)=>{ g.font=font; g.fillStyle=col||ink; g.textAlign=align||'left'; g.fillText(s,x,yy); };
   const rule=yy=>{ g.strokeStyle=ink; g.setLineDash([9,7]); g.lineWidth=2; g.beginPath(); g.moveTo(L,yy); g.lineTo(R,yy); g.stroke(); g.setLineDash([]); };
-  const F=`400 34px ${MONO}`, ROW=50, MAXH=1920;           // one phone screen, portrait; the collage gives way first
+  const F=`400 34px ${MONO}`, ROW=50, MAXH=1920;           // 一個手機直式畫面；放不下先縮拼貼詩
   text('超優惠',C,y,`800 116px ${SANS}`,ink,'center'); y+=78;
   text('小誌 Vol.3',C,y,`400 38px ${SANS}`,ink,'center'); y+=92;
   const d=new Date(), z=n=>String(n).padStart(2,'0'), wk='日一二三四五六'[d.getDay()];
   text(`#${VISIT.no}`,L,y,F); text(`${d.getFullYear()}.${z(d.getMonth()+1)}.${z(d.getDate())} (${wk}) ${z(d.getHours())}:${z(d.getMinutes())}`,R,y,F,ink,'right'); y+=30;
   rule(y); y+=58;
-  // left: what you found; right: where you went
+  // 左：找到的東西；右：走過的路
   const totalPhotos=P.filter(p=>p.photo).length, mins=Math.max(1,Math.round((Date.now()-VISIT.start)/60000));
   const rows=[['詩',`${VISIT.poems.length}/${P.length}`],['照片',`${VISIT.photos.length}/${totalPhotos}`],['聲音',`${VISIT.sounds.length}/${SOUNDS.length}`],['影片',`${VISIT.films.length}/${VIDEOS.length}`],
               ['連結',`${VISIT.links.length}/${LINKS.length}`],...(VISIT.alter?[['分身',`${VISIT.alter}/4`]]:[]),...(VISIT.more?[['還有呢','×'+VISIT.more]]:[]),['步數',`${Math.round(VISIT.dist/100)}`],['停留',`${mins} 分鐘`]];
@@ -1721,13 +1761,20 @@ function drawReceipt(){
   if (VISIT.secret){ const [a,b]=toP(SECRET.x0,SECRET.y0); g.setLineDash([6,5]); g.strokeRect(a,b,(SECRET.x1-SECRET.x0)*sx,(SECRET.y1-SECRET.y0)*sx); g.setLineDash([]); }
   for (const [k2,c2] of Object.entries(REG)){ const [a,b]=toP(c2.x,c2.y); g.strokeStyle=grey; g.lineWidth=2.5; g.beginPath(); g.arc(a,b,8,0,6.283); g.stroke(); text(k2,a,b+32,`400 20px ${SANS}`,grey,'center'); }
   { const [a,b]=toP(0,0); g.fillStyle=ink; g.fillRect(a-5,b-7,10,14); }
-  if (VISIT.path.length>1){ g.strokeStyle=ink; g.lineWidth=3; g.lineJoin='round'; g.lineCap='round'; g.beginPath(); VISIT.path.forEach(([x,yy],i)=>{ const [a,b]=toP(x,yy); i?g.lineTo(a,b):g.moveTo(a,b); }); g.stroke();
-    const [ex,ey]=toP(...VISIT.path[VISIT.path.length-1]); g.fillStyle=ink; g.beginPath(); g.arc(ex,ey,6,0,6.283); g.fill(); }
+  if (VISIT.path.length>1){                               // 路線：越早走的越淡；飛太快墨跟不上會斷；待越久墨越暈
+    const PT=VISIT.path, N=PT.length, nowS=(Date.now()-VISIT.start)/1000, fade=i=>.3+.7*Math.pow((i+1)/N,.8);
+    g.lineJoin='round'; g.lineCap='round'; g.strokeStyle=ink; g.fillStyle=ink;
+    for (let i=0;i<N-1;i++){ const [x1,y1,t1]=PT[i], [x2,y2,t2]=PT[i+1], dt2=(t1!=null && t2!=null) ? Math.max(.05,t2-t1) : 1;
+      const fast=Math.hypot(x2-x1,y2-y1)/dt2>280; if (fast && i%2) continue;
+      const [a,b]=toP(x1,y1), [c,e]=toP(x2,y2); g.globalAlpha=fade(i); g.lineWidth=fast?2:3; g.beginPath(); g.moveTo(a,b); g.lineTo(c,e); g.stroke(); }
+    for (let i=0;i<N;i++){ const t1=PT[i][2], t2=i<N-1 ? PT[i+1][2] : nowS; if (t1==null || t2==null || t2-t1<6) continue;
+      const [a,b]=toP(PT[i][0],PT[i][1]); g.globalAlpha=fade(i)*.55; g.beginPath(); g.arc(a,b,Math.min(16,3+Math.sqrt(t2-t1)*1.3),0,6.283); g.fill(); }
+    g.globalAlpha=1; const [ex,ey]=toP(PT[N-1][0],PT[N-1][1]); g.beginPath(); g.arc(ex,ey,6,0,6.283); g.fill(); }
   y=Math.max(leftBottom, my0+mh)+30; rule(y); y+=58;
   text(`牆: ${VISIT.secret ? SECRET_FOUND : SECRET_MISSED}`,L,y,F); y+=ROW;
   if (VISIT.secret){ text(`信 ${VISIT.letter?1:0}/1  留言 ${VISIT.notes}  壓歌 ${VISIT.presses} 秒`,L,y,F); y+=ROW; }
   y-=22; rule(y); y+=60;
-  // the collage poem: as many of its lines as the screen still has room for
+  // 拼貼詩：剩多少空間印多少行
   const TAIL=6+72+42+100+54+80, room=MAXH-y-56-TAIL;
   const lines=collage().slice(0, Math.max(3, Math.min(10, Math.floor(room/52))));
   text('本次拼貼詩',C,y,`400 28px ${SANS}`,grey,'center'); y+=56;
@@ -1735,7 +1782,7 @@ function drawReceipt(){
   else for (const l of lines){ text(l,C,y,`400 34px ${SANS}`,ink,'center'); y+=52; }
   y+=6; rule(y); y+=72;
   text(CASHIER+alterVerdict(),C,y,`400 34px ${SANS}`,ink,'center'); y+=42;
-  // barcode from the receipt number
+  // 用單號做條碼
   let h=hashStr(String(VISIT.no)+VISIT.poems.join(',')); let bx=L+40; const by=y;
   while (bx<R-40){ h=Math.imul(h^(h>>>15),2246822507)>>>0; const w=2+(h%4)*2; g.fillStyle=ink; g.fillRect(bx,by,w,100); h=Math.imul(h^(h>>>13),1274126177)>>>0; bx+=w+2+(h%3)*3; }
   y+=100+54; igLine(g, C, y, `400 30px ${MONO}`, ink, 30); y+=80;
@@ -1746,7 +1793,7 @@ function drawReceipt(){
   return c;
 }
 const SECRET_MISSED = '您錯過了一面牆', SECRET_FOUND = '您穿過了一面牆', CASHIER = '收銀員 alter：';
-function alterVerdict(){                                    // the last line of the receipt: what alter, at the till, has to say about this visit
+function alterVerdict(){                                    // 收據最後一行：收銀員 alter 的評語
   const v=VISIT, n=v.poems.length, mins=(Date.now()-v.start)/60000, c=[];
   if (v.more) c.push('你很會問');
   if (v.secret) c.push(v.letter ? '你連信都看了' : '你不太聽話 我喜歡');
@@ -1766,20 +1813,20 @@ function openReceipt(){
   openDialog($('#receipt'), $('#rc-close'));
 }
 let receiptCanvas=null;
-function shareCanvas(c, name){                               // phone: the share sheet; computer: a download
+function shareCanvas(c, name){                               // 手機：分享選單；電腦：下載
   c.toBlob(b=>{ if (!b) return; const f=new File([b],name,{type:'image/png'});
     if (navigator.canShare && navigator.canShare({files:[f]})) navigator.share({files:[f]}).catch(()=>{});
     else { const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=f.name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); } },'image/png');
 }
-async function drawPoemCard(p, part){                              // the poem on paper; its photo, if it has one, cropped square above it
+async function drawPoemCard(p, part){                              // 詩印在紙上；有照片就裁成正方形放上面
   try{ await document.fonts.ready; }catch(e){}
   const Wd=1080, M=96, iw=Wd-2*M, ink='#1f1d1a', grey='#77736b', SERIF='"Noto Serif TC",serif', MONO2='"Space Mono",monospace';
   let img=null;
   if (p.photo) img=await new Promise(ok=>{ const im=new Image(); im.onload=()=>ok(im); im.onerror=()=>ok(null); im.src=p.photo; });
-  const ph = img ? iw : 0;                                     // its photo, cropped square
+  const ph = img ? iw : 0;                                     // 照片裁正方形
   const mc=document.createElement('canvas').getContext('2d'); mc.font=`300 34px ${SERIF}`;
-  const rows=[];                                             // wrap the poem to the card's width; keep its empty lines
-  for (const raw of (part ? [String(part.n), ...part.lines] : p.content.split('\n'))){   // one numbered part of the long poem, or a whole poem
+  const rows=[];                                             // 依卡片寬度換行，保留空行
+  for (const raw of (part ? [String(part.n), ...part.lines] : p.content.split('\n'))){   // 長詩的一段，或整首
     const l=raw.replace(/\s+$/,'');
     if (!l.trim()){ rows.push({gap:true}); continue; }
     if (p.el==='態' && /^\d+$/.test(l.trim())){ rows.push({no:l.trim()}); continue; }
@@ -1813,26 +1860,26 @@ function setupReceipt(){
   $('#d-save').addEventListener('click',async()=>{
     const p=P[curPoem]; if (!p || p.locked) return;
     const btn=$('#d-save'); btn.textContent='⋯';
-    try{ const c=await drawPoemCard(p); shareCanvas(c, '超優惠-'+p.title.replace(/[\\/:*?"<>|]/g,'')+'.png'); } finally { btn.textContent='save'; }
+    try{ const c=await drawPoemCard(p); shareCanvas(c, '超優惠-'+p.title.replace(/[\\/:*?"<>|]/g,'')+'.png'); } finally { btn.textContent='存圖'; }
   });
-  $('#d-content').addEventListener('click',async e=>{       // 〈都是一種狀態〉: each of its twelve parts is its own picture
+  $('#d-content').addEventListener('click',async e=>{       // 〈都是一種狀態〉：十二段各存一張
     const btn=e.target.closest('.sec-save'), p=P[curPoem]; if (!btn || !p || p.locked) return;
     const n=+btn.dataset.n; let part=null, cur=null;
     for (const l of p.content.split('\n')){ if (/^\d+$/.test(l.trim())) cur={n:+l.trim(), lines:[]}; else if (cur) cur.lines.push(l); if (cur && cur.n===n) part=cur; }
     if (!part) return; btn.textContent='⋯';
-    try{ const c=await drawPoemCard(p, part); shareCanvas(c, '超優惠-'+p.title.replace(/[\\/:*?"<>|]/g,'')+'-'+n+'.png'); } finally { btn.textContent='save'; }
+    try{ const c=await drawPoemCard(p, part); shareCanvas(c, '超優惠-'+p.title.replace(/[\\/:*?"<>|]/g,'')+'-'+n+'.png'); } finally { btn.textContent='存圖'; }
   });
   strip.addEventListener('click',openReceipt);
 }
 
-/* ── things you can touch in the space ── */
+/* 湖裡可以碰的東西 */
 const spUI = $('#sp-ui'), spEls = [];
 function place(el, wx, wy){ el.style.transform=`translate3d(${(wx-cam.x+W/2).toFixed(1)}px,${(wy-cam.y+H/2).toFixed(1)}px,0)`; }
 function holdStill(el){}
 const stick = document.createElement('div');
 let returnFocus=null;
 const dialogOpen=()=>document.querySelector('[role=dialog].on');
-addEventListener('keydown',e=>{                           // Tab stays inside an open dialog
+addEventListener('keydown',e=>{                           // 對話框開著時 Tab 不跑出去
   if (e.key!=='Tab') return; const d=dialogOpen(); if (!d) return;
   const f=[...d.querySelectorAll('button,input,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled && x.offsetParent!==null);
   if (!f.length){ e.preventDefault(); return; }
@@ -1842,13 +1889,12 @@ addEventListener('keydown',e=>{                           // Tab stays inside an
 });
 function openDialog(el, focusEl){ returnFocus=document.activeElement; el.classList.add('on'); if (typeof spIn!=='undefined') spIn.keys.clear(); setTimeout(()=>(focusEl||el).focus(),60); }
 function closeDialog(el){ el.classList.remove('on'); if (returnFocus && document.contains(returnFocus) && returnFocus.focus) returnFocus.focus(); returnFocus=null; }
-const GUIDE = touch => [                                      // Yvette's words: who is speaking, what is here, how to walk in it
-  [ '你已經進來了。' ],
+const GUIDE = touch => [                                      // 開場說明：誰在說話、這裡有什麼、怎麼走
   [ '這裡收錄了我從 2018 年至今寫過的詩，以及一些不太容易被歸類的東西。' ],
   [ '你可以從左上角的目錄閱讀，也可以離開書本，在這個空間裡走走。' ],
   [ (touch ? '拖曳或點一下，你會跟著過去。' : '移動滑鼠，你會跟著過去。'), '靠近不同的材質，裡面藏著詩、影像和聲音。', '在黑黑的那坨地方，你會遇見另一個我。', '有些地方需要等待，有些需要破壞才會出現。' ],
 ];
-function openGuide(){                                         // shown each time the book is opened, before anything in the lake
+function openGuide(){                                         // 每次翻開書都先出現
   $('#guide .g').innerHTML=GUIDE(COARSE).map(l=>'<p>'+l.join('<br>')+'</p>').join('');
   openDialog($('#guide'), $('#guide-ok')); $('#guide').dataset.t=Date.now();
 }
@@ -1859,23 +1905,25 @@ function openLetter(){ if (!VISIT.letter){ VISIT.letter=true; visitDirty=true; p
 function closeLetter(){ closeDialog($('#letter')); }
 let alterUI=null, alterLoading=null;
 const loadScript = src => new Promise((ok,no)=>{ const sc=document.createElement('script'); sc.src=src; sc.fetchPriority='high'; sc.onload=ok; sc.onerror=no; document.head.appendChild(sc); });
-let alterTries=0, alterPre=false;
-function loadAlter(){                                        // its words are three files. They are fetched once, in the background, soon after you arrive; a file the connection drops is asked for again
+let alterTries=0, alterPre=false, alterCorpus=false;
+function loadAlter(){                                        // alter 的字在四個檔：進站就在背景抓，斷線的會再抓
   if (alterLoading) return alterLoading;
-  const q='?v=24'+(alterTries ? '&r='+alterTries : ''), need=(have,src)=> have() ? null : loadScript(src+q);   // all three at once; one that already arrived is not asked for twice
-  return alterLoading = Promise.all([need(()=>window.PH && window.SRC && window.LIFE,'alter/phrases.js'), need(()=>window.ALTER,'alter/replies.js'), need(()=>window.makeAlter,'alter/alter.js')]).then(()=>{
-    if (!alterUI) alterUI = window.makeAlter({ log:$('#al-log'), line:$('#al-line'), opts:$('#al-opts'), poem:$('#al-poem'), canvas:$('#al-body'), onPoem:alterPoem, onBye:closeAlter,
-      onMore:n=>{ if (n>=10){ if (!VISIT.more) printTick(); VISIT.more=n; visitDirty=true; } } });   // ten times is the hidden achievement; after that the receipt keeps counting
-  }).catch(()=>{ alterLoading=null; alterTries++;             // while you are waiting in front of it, it keeps trying; otherwise three times, and again the next time you ask
+  const q='?v=40'+(alterTries ? '&r='+alterTries : ''), need=(have,src)=> have() ? null : loadScript(src+q);   // 三個一起抓，抓到的不重抓
+  return alterLoading = Promise.all([need(()=>window.PH && window.SRC && window.LIFE,'alter/phrases.js'), need(()=>window.ALTER,'alter/replies.js'), need(()=>window.ALTER_MOODS,'alter/moods.js'), need(()=>window.makeAlter,'alter/alter.js')]).then(()=>{
+    if (!alterUI) alterUI = window.makeAlter({ log:$('#al-log'), line:$('#al-line'), opts:$('#al-opts'), poem:$('#al-poem'), canvas:$('#al-body'), typer:$('#al-type'), input:$('#al-in'), send:$('#al-send'), onPoem:alterPoem, onBye:closeAlter,
+      onMore:n=>{ if (n>=10){ if (!VISIT.more) printTick(); VISIT.more=n; visitDirty=true; } } });   // 十次是隱藏成就，之後收據繼續算
+    if (!window.LINE_CORPUS && !alterCorpus){                 // LINE 的句子最後才抓，晚到或抓不到都能聊
+      alterCorpus=true; const sc=document.createElement('script'); sc.src='alter/line_corpus.js'+q; sc.fetchPriority='low'; sc.onerror=()=>{ alterCorpus=false; sc.remove(); }; document.head.appendChild(sc); }
+  }).catch(()=>{ alterLoading=null; alterTries++;             // 對話框開著就一直重試，不然試三次
     return new Promise(r=>setTimeout(r, Math.min(6000, 700*alterTries))).then(()=> ($('#alter').classList.contains('on') || alterTries<3) ? loadAlter() : null); });
 }
-function alterIntro(){                                      // the only words the place says about itself, and it is alter who says them
+function alterIntro(){                                      // 這裡唯一介紹自己的話，由 alter 說
   let met=false; try{ met=!!localStorage.getItem('alterMet'); localStorage.setItem('alterMet','1'); }catch(e){} AL.known=met;
   return met ? ['欸 又是你', '我先去鏡子那邊等你']
              : ['欸 你來了', COARSE ? '按著拖 或是點一下 就會飛過去' : '滑鼠往哪邊 你就往哪邊', '那幾團東西裡面有詩 靠近就看得到', '我先去鏡子那邊等你'];
 }
 function alterArrive(){ AL.phase='mirror'; if (AL.el){ AL.el.classList.remove('say'); AL.el.firstChild.textContent='欸'; AL.el.style.opacity=''; } }
-function alterCtx(at){                                        // what this visit has been so far: the same record the receipt prints
+function alterCtx(at){                                        // 這次造訪到目前為止的紀錄（跟收據同一份）
   const reg={}; for (const [k,c] of Object.entries(REG)) reg[k]=VISIT.path.some(q=>Math.hypot(q[0]-c.x,q[1]-c.y)<440);
   return { poems:VISIT.poems.map(i=>P[i].title), reg, sounds:VISIT.sounds.length, films:VISIT.films.length, links:VISIT.links.length,
            secret:!!VISIT.secret, letter:!!VISIT.letter, torn:VISIT.torn>0, items:visitItems(), dist:VISIT.dist, touch:COARSE, at, known:!!AL.known };
@@ -1884,8 +1932,8 @@ function alterPoem(title){ const i=P.findIndex(p=>p.title===title); if (i<0) ret
 function openAlter(e){
   if (e) e.preventDefault(); const at = AL.phase==='mirror' ? 'mirror' : 'book'; if (AL.phase!=='mirror') alterArrive(); AL.open=true;
   openDialog($('#alter'), $('#al-x'));
-  if (!alterUI) $('#al-log').innerHTML='<div class="m a typing">⋯</div>';     // its words are still on their way: it is typing, as it would be anyway
-  loadAlter().then(()=>{ if (!alterUI || !$('#alter').classList.contains('on')) return; alterUI.show(); alterUI.start(alterSent, alterCtx(at)); });   // every visit starts over: it only lives while it is open
+  if (!alterUI) $('#al-log').innerHTML='<div class="m a typing">⋯</div>';     // 字還沒到：先顯示打字中
+  loadAlter().then(()=>{ if (!alterUI || !$('#alter').classList.contains('on')) return; alterUI.show(); alterUI.start(alterSent, alterCtx(at)); });   // 每次都從頭：關掉就沒了
 }
 const alterSent = n=>{ if (n>(VISIT.alter||0)){ VISIT.alter=n; visitDirty=true; printTick(); } };
 function closeAlter(){ AL.open=false; closeDialog($('#alter')); if (alterUI){ alterUI.hide(); alterUI.stop(); } }
@@ -1924,8 +1972,8 @@ function buildSpaceUI(){
     holdStill(a); spUI.appendChild(a); spEls.push({el:a, link:L, kind:'link'});
   }
   { const b=document.createElement('button'); b.className='sp-press'; b.textContent='按住'; b.setAttribute('aria-label','按住這個按鈕，房間裡的歌會變慢或變快，放開就彈回來');
-    const down=e=>{ if (e){ e.preventDefault(); e.stopPropagation(); } if (PRESS.held) return; PRESS.held=true; PRESS.boing=1; PRESS.to = Math.random()<.35 ? 1.5 : .6;   // most of the time it drags, now and then it runs ahead
-      const R0=ROOM_SOUND; if (R0.done && R0.el){ R0.done=false; try{ R0.el.currentTime=0; }catch(err){} } };          // the song had ended: pressing puts the needle back
+    const down=e=>{ if (e){ e.preventDefault(); e.stopPropagation(); } if (PRESS.held) return; PRESS.held=true; PRESS.boing=1; PRESS.to = Math.random()<.35 ? 1.5 : .6;   // 多半變慢，偶爾變快
+      const R0=ROOM_SOUND; if (R0.done && R0.el){ R0.done=false; try{ R0.el.currentTime=0; }catch(err){} } };          // 歌播完了：按下去從頭放
     const up=()=>{ if (!PRESS.held) return; PRESS.held=false; PRESS.kick = PRESS.to>1 ? -.16 : .2; };
     b.addEventListener('pointerdown',down); for (const t of ['pointerup','pointercancel','pointerleave','blur']) b.addEventListener(t,up);
     b.addEventListener('keydown',e=>{ if (e.key===' ' || e.key==='Enter') down(e); }); b.addEventListener('keyup',up);
@@ -1939,7 +1987,7 @@ function buildSpaceUI(){
     a.addEventListener('click',e=>{ e.preventDefault(); openLetter(); });
     spUI.appendChild(a); spEls.push({el:a, kind:'letter'}); }
   $('#al-x').addEventListener('click',closeAlter);
-  $('#guide').addEventListener('click',()=>{ if (Date.now()-(+$('#guide').dataset.t||0) > 350) closeGuide(); });   // not the same touch that opened it
+  $('#guide').addEventListener('click',()=>{ if (Date.now()-(+$('#guide').dataset.t||0) > 350) closeGuide(); });   // 不是打開它的那一下
   addEventListener('keydown',e=>{ if ($('#guide').classList.contains('on') && (e.key==='Escape'||e.key==='Enter'||e.key===' ')){ e.preventDefault(); e.stopImmediatePropagation(); closeGuide(); } }, true);
   $('#al-again').addEventListener('click',()=>{ if (alterUI) alterUI.start(alterSent, alterCtx('mirror')); });
   $('#letter-x').addEventListener('click',closeLetter); $('#letter .l-end').addEventListener('click',closeLetter);
@@ -1961,7 +2009,7 @@ function buildSpaceUI(){
   sp.addEventListener('pointerdown',e=>{ wakeAudio(); if (e.pointerType!=='mouse' && !e.target.closest('.sp-tag,.sp-list,.sp-book,#sp-index,#sp-sound,.sp-press,.sp-alter')){ spIn.touch=true; spIn.goto=null; spIn.t0=performance.now(); spIn.x=spIn.ox=e.clientX; spIn.y=spIn.oy=e.clientY;
     stick.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`; stick.classList.add('on'); } });
   const up=()=>{
-    if (spIn.touch && performance.now()-(spIn.t0||0) < 260 && Math.hypot(spIn.x-spIn.ox, spIn.y-spIn.oy) < 14)   // a tap, not a drag: go there
+    if (spIn.touch && performance.now()-(spIn.t0||0) < 260 && Math.hypot(spIn.x-spIn.ox, spIn.y-spIn.oy) < 14)   // 是點一下不是拖：飛過去
       spIn.goto={x: spIn.ox - W/2 + cam.x, y: spIn.oy - H/2 + cam.y};
     spIn.touch=false; stick.classList.remove('on'); }; sp.addEventListener('pointerup',up); sp.addEventListener('pointercancel',up);
   addEventListener('keydown',e=>{ if (view!=='space' || dialogOpen()) return; const k=e.key.length===1?e.key.toLowerCase():e.key;
@@ -1979,18 +2027,18 @@ function placeUI(){
         const on = Math.hypot(me.x-o.x, me.y-o.y) < 440;
         if (!o.h){ o.h=o.el.offsetHeight; o.w=o.el.offsetWidth; }
         const lx=clamp(o.x-cam.x+W/2+150*Math.max(sc,.8), 16, W-o.w-16), ly=clamp(o.y-cam.y+H/2-o.h/2, 64, Math.max(64,H-o.h-20));
-        // a link you are standing next to comes first: the list steps aside instead of lying under its name
+        // 旁邊有連結時，詩單讓開
         const under = on && spEls.some(t=>{ if (t.kind!=='link' || !t.link.near) return false; if (!t.w) t.w=t.el.offsetWidth;
           const tx=t.link.body.x-cam.x+W/2, ty=t.link.body.y-cam.y+H/2; return tx+t.w+24>lx && tx<lx+o.w && ty+26>ly && ty-28<ly+o.h; });
         o.el.classList.toggle('on', on && !under);
         o.el.style.transform=`translate3d(${lx.toFixed(1)}px,${ly.toFixed(1)}px,0)`;
       } else place(o.el, o.x, o.y);
-    } else if (o.kind==='alter'){                            // it leans a little ahead of where you are going
+    } else if (o.kind==='alter'){                            // 稍微偏向要去的方向
       const now=performance.now(), dtA=Math.min(.1,(now-(AL.last||now))/1000); AL.last=now;
-      if (AL.phase==='intro'){                               // you have just arrived: it is already here, says how this place works, and goes ahead
+      if (AL.phase==='intro'){                               // 剛進湖：alter 已經在書旁，說完先走
         if (!AL.lines) AL.lines=alterIntro();
-        if (!dialogOpen()) AL.t+=dtA; let k=Math.floor((AL.t-1.2)/3.4);   // it waits while the note is up
-        if (Math.hypot(me.x-AL.x, me.y-AL.y)>620 && k<AL.lines.length-1){ k=AL.lines.length-1; AL.t=1.2+k*3.4; }   // you left before it finished: it skips to the last line
+        if (!dialogOpen()) AL.t+=dtA; let k=Math.floor((AL.t-1.2)/3.4);   // 說明開著時先等
+        if (Math.hypot(me.x-AL.x, me.y-AL.y)>620 && k<AL.lines.length-1){ k=AL.lines.length-1; AL.t=1.2+k*3.4; }   // 還沒說完人就走了：直接跳到最後一句
         if (k>=AL.lines.length){ AL.phase='going'; AL.t=0; }
         else if (k>=0 && k!==AL.i){ AL.i=k; o.el.firstChild.textContent=AL.lines[k]; o.el.classList.add('say'); }
       } else if (AL.phase==='going'){
@@ -2002,11 +2050,16 @@ function placeUI(){
         const dx=me.x-ALTER_AT.x, dy=me.y-ALTER_AT.y, d=Math.hypot(dx,dy);
         o.el.style.display = d<1400 ? '' : 'none';
         o.el.classList.toggle('near', d<300*audioScale());
-        // your reflection: it stands where you would be on the other side of the glass, a little ahead of where you are going
-        const wgt=REDUCED ? 0 : clamp((560-d)/260,0,1); let ox=-(dx+me.vx*.3)*.38*wgt, oy=(dy+me.vy*.3)*.38*wgt; const ol=Math.hypot(ox,oy); if (ol>120){ ox*=120/ol; oy*=120/ol; }
+        // 倒影：站在鏡子另一側對應的位置，稍微超前
+        const wgt=REDUCED ? 0 : clamp((560-d)/260,0,1); let ox=-(dx+me.wx*.3)*.38*wgt, oy=(dy+me.wy*.3)*.38*wgt; const ol=Math.hypot(ox,oy); if (ol>120){ ox*=120/ol; oy*=120/ol; }
         const e=Math.min(1,dtA*6); AL.px=lerp(AL.px, ALTER_AT.x+ox, e); AL.py=lerp(AL.py, ALTER_AT.y+oy, e); AL.r=lerp(AL.r, 24*sc, Math.min(1,dtA*2));
         o.el.classList.add('body'); place(o.el, AL.px, AL.py);
-      } else { o.el.style.display=''; place(o.el, AL.x, AL.y); }
+      } else {                                             // 書旁：看的是你的手，不是你的身體，所以它先動
+        const tx=REDUCED ? 0 : clamp(me.wx*.04,-18,18), ty=REDUCED ? 0 : clamp(me.wy*.04,-18,18);
+        AL.lvx+=((tx-AL.lx)*160-AL.lvx*18)*dtA; AL.lvy+=((ty-AL.ly)*160-AL.lvy*18)*dtA; AL.lx+=AL.lvx*dtA; AL.ly+=AL.lvy*dtA;
+        o.el.style.setProperty('--as', REDUCED ? '1' : (1+Math.min(1,Math.hypot(me.wx,me.wy)/300)*.1).toFixed(3));
+        o.el.style.display=''; place(o.el, AL.x+AL.lx, AL.y+AL.ly);
+      }
     } else if (o.kind==='press'){
       o.el.classList.toggle('on', reveal>.5); place(o.el, PRESS.x, PRESS.y);
     } else if (o.kind==='pen'){
@@ -2015,7 +2068,7 @@ function placeUI(){
       o.el.classList.toggle('on', reveal>.5 && Math.hypot(me.x-LETTER.x, me.y-LETTER.y) < 170); place(o.el, LETTER.x+30, LETTER.y-20);
     } else if (o.kind==='link'){
       const b=o.link.body; o.el.classList.toggle('on', !!o.link.near); place(o.el, b.x, b.y);
-    } else {                                                   // a faint mark at the edge, toward places off screen
+    } else {                                                   // 畫面邊緣的淡點，指向畫面外的東西
       const dx=o.x-cam.x, dy=o.y-cam.y, hw=W/2-10, hh=H/2-10, off=(Math.abs(dx)>hw+40 || Math.abs(dy)>hh+40) && !(o.alter && AL.phase!=='mirror');
       o.el.classList.toggle('on', off);
       if (off){ const k=Math.min(hw/Math.abs(dx||1), hh/Math.abs(dy||1)); o.el.style.transform=`translate3d(${(W/2+dx*k).toFixed(1)}px,${(H/2+dy*k).toFixed(1)}px,0)`; }
@@ -2048,12 +2101,12 @@ function resize(){
 let raf=null, last=0;
 let hidAt=0;
 function frame(now){
-  if (COARSE && now-last < 30){ raf=requestAnimationFrame(frame); return; }   // phones: about thirty pictures a second is enough for this, and much less heat
-  const dt=Math.min(.05,(now-last)/1000); last=now; if (!REDUCED) t+=dt;      // reduced motion: the world's own clock stops
+  if (COARSE && now-last < 30){ raf=requestAnimationFrame(frame); return; }   // 手機約每秒 30 張就夠，比較不燙
+  const dt=Math.min(.05,(now-last)/1000); last=now; if (!REDUCED) t+=dt;      // 減少動態：世界時鐘停止
   updateSound();
-  if (AL.open){}                                           // talking with alter covers the whole lake: nothing to draw behind it
+  if (AL.open){}                                           // 跟 alter 對話時蓋滿畫面，後面不用畫
   else if (mode==='space' && !NOGL){ stepSpace(dt); stepRipples(dt); drawSpace(); drawDoodles(); placeUI(); visitTrack(dt); }
-  else if (view==='index' && +sceneEl.style.opacity===0){ if (!hidAt) hidAt=now; if (now-hidAt<1300){ if (!REDUCED) step(dt); draw(); drawPhoto(dt); } }   // the index alone: once the picture has faded out it is not drawn at all
+  else if (view==='index' && +sceneEl.style.opacity===0){ if (!hidAt) hidAt=now; if (now-hidAt<1300){ if (!REDUCED) step(dt); draw(); drawPhoto(dt); } }   // 只開目錄時，背景淡出後就不畫
   else { hidAt=0; if (!REDUCED) step(dt); draw(); drawPhoto(dt); }
   raf=requestAnimationFrame(frame);
 }
@@ -2063,11 +2116,11 @@ document.addEventListener('visibilitychange', ()=>{ if (document.hidden) stopLoo
 addEventListener('resize', resize);
 buildDoodles(); buildCrack(); setupGL(); setupSpaceGL(); buildSpaceUI(); resize();
 NOGL = failed || !prog2;
-if (NOGL) document.body.classList.add('nogl');      // no WebGL: the poems are still all here, just without the space
+if (NOGL) document.body.classList.add('nogl');      // 沒有 WebGL：只有目錄和詩，沒有湖
 addEventListener('pointerdown', wakeAudio, {once:true});
-setTimeout(loadAlter, 400);                             // alter's words come first, while the book is still closed: once you are in the lake the films and sounds take the whole line
-['pointerdown','touchend'].forEach(ev=>addEventListener(ev, audioGesture, {passive:true}));   // iOS can leave it 'interrupted' or silently dead after media pauses or another tab
-(function deepLink(){                                // opened from a poem's own link: go straight to it
+setTimeout(loadAlter, 400);                             // alter 的字最先抓（書還沒翻開時），進湖後頻寬讓給影片和聲音
+['pointerdown','touchend'].forEach(ev=>addEventListener(ev, audioGesture, {passive:true}));   // iOS 在媒體暫停或切分頁後可能卡在 interrupted 或沒聲音
+(function deepLink(){                                // 從詩的網址進來：直接開那首
   const want = new URLSearchParams(location.search).get('p');
   const i = want ? P.findIndex(p=>p.slug===want || p.title===want) : -1;
   if (i<0) return;
