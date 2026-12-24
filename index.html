@@ -1908,7 +1908,7 @@ const loadScript = src => new Promise((ok,no)=>{ const sc=document.createElement
 let alterTries=0, alterPre=false, alterCorpus=false;
 function loadAlter(){                                        // alter 的字在四個檔：進站就在背景抓，斷線的會再抓
   if (alterLoading) return alterLoading;
-  const q='?v=40'+(alterTries ? '&r='+alterTries : ''), need=(have,src)=> have() ? null : loadScript(src+q);   // 三個一起抓，抓到的不重抓
+  const q='?v=43'+(alterTries ? '&r='+alterTries : ''), need=(have,src)=> have() ? null : loadScript(src+q);   // 三個一起抓，抓到的不重抓
   return alterLoading = Promise.all([need(()=>window.PH && window.SRC && window.LIFE,'alter/phrases.js'), need(()=>window.ALTER,'alter/replies.js'), need(()=>window.ALTER_MOODS,'alter/moods.js'), need(()=>window.makeAlter,'alter/alter.js')]).then(()=>{
     if (!alterUI) alterUI = window.makeAlter({ log:$('#al-log'), line:$('#al-line'), opts:$('#al-opts'), poem:$('#al-poem'), canvas:$('#al-body'), typer:$('#al-type'), input:$('#al-in'), send:$('#al-send'), onPoem:alterPoem, onBye:closeAlter,
       onMore:n=>{ if (n>=10){ if (!VISIT.more) printTick(); VISIT.more=n; visitDirty=true; } } });   // 十次是隱藏成就，之後收據繼續算
