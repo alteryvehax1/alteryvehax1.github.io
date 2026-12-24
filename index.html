@@ -1386,7 +1386,7 @@ function drawSpace(){
   near.length=0;
   const vx0=cam.x-W/2-260, vx1=cam.x+W/2+260, vy0=cam.y-H/2-260, vy1=cam.y+H/2+260;
   for (const b of SB) if (b.r>.5 && b.x>vx0 && b.x<vx1 && b.y>vy0 && b.y<vy1) near.push(b);
-  if (AL.phase==='mirror' && AL.r>.5 && AL.px>vx0 && AL.px<vx1 && AL.py>vy0 && AL.py<vy1) near.push(AL.body={x:AL.px, y:AL.py, r:AL.r, k:10});   // alter 到鏡子後變成湖裡的一團
+  if ((AL.phase==='mirror' || AL.phase==='follow') && AL.r>.5 && AL.px>vx0 && AL.px<vx1 && AL.py>vy0 && AL.py<vy1) near.push(AL.body={x:AL.px, y:AL.py, r:AL.r, k:10});   // alter 到鏡子後變成湖裡的一團
   if (near.length>47){ near.sort((a,b)=>Math.hypot(a.x-cam.x,a.y-cam.y)-Math.hypot(b.x-cam.x,b.y-cam.y)); near.length=47; }
   sarr.fill(0);
   const sx=x=>(x-cam.x+W/2)/PX, sy=y=>(H-(y-cam.y+H/2))/PX;
@@ -1908,7 +1908,7 @@ const loadScript = src => new Promise((ok,no)=>{ const sc=document.createElement
 let alterTries=0, alterPre=false, alterCorpus=false;
 function loadAlter(){                                        // alter 的字在四個檔：進站就在背景抓，斷線的會再抓
   if (alterLoading) return alterLoading;
-  const q='?v=43'+(alterTries ? '&r='+alterTries : ''), need=(have,src)=> have() ? null : loadScript(src+q);   // 三個一起抓，抓到的不重抓
+  const q='?v=47'+(alterTries ? '&r='+alterTries : ''), need=(have,src)=> have() ? null : loadScript(src+q);   // 三個一起抓，抓到的不重抓
   return alterLoading = Promise.all([need(()=>window.PH && window.SRC && window.LIFE,'alter/phrases.js'), need(()=>window.ALTER,'alter/replies.js'), need(()=>window.ALTER_MOODS,'alter/moods.js'), need(()=>window.makeAlter,'alter/alter.js')]).then(()=>{
     if (!alterUI) alterUI = window.makeAlter({ log:$('#al-log'), line:$('#al-line'), opts:$('#al-opts'), poem:$('#al-poem'), canvas:$('#al-body'), typer:$('#al-type'), input:$('#al-in'), send:$('#al-send'), onPoem:alterPoem, onBye:closeAlter,
       onMore:n=>{ if (n>=10){ if (!VISIT.more) printTick(); VISIT.more=n; visitDirty=true; } } });   // 十次是隱藏成就，之後收據繼續算
@@ -1930,13 +1930,18 @@ function alterCtx(at){                                        // 這次造訪到
 }
 function alterPoem(title){ const i=P.findIndex(p=>p.title===title); if (i<0) return; closeAlter(); openPoem(i); }
 function openAlter(e){
-  if (e) e.preventDefault(); const at = AL.phase==='mirror' ? 'mirror' : 'book'; if (AL.phase!=='mirror') alterArrive(); AL.open=true;
+  if (e) e.preventDefault(); const at = AL.phase==='follow' ? 'follow' : AL.phase==='mirror' ? 'mirror' : 'book'; if (AL.phase!=='mirror' && AL.phase!=='follow') alterArrive(); AL.open=true;
   openDialog($('#alter'), $('#al-x'));
   if (!alterUI) $('#al-log').innerHTML='<div class="m a typing">⋯</div>';     // 字還沒到：先顯示打字中
   loadAlter().then(()=>{ if (!alterUI || !$('#alter').classList.contains('on')) return; alterUI.show(); alterUI.start(alterSent, alterCtx(at)); });   // 每次都從頭：關掉就沒了
 }
 const alterSent = n=>{ if (n>(VISIT.alter||0)){ VISIT.alter=n; visitDirty=true; printTick(); } };
-function closeAlter(){ AL.open=false; closeDialog($('#alter')); if (alterUI){ alterUI.hide(); alterUI.stop(); } }
+function closeAlter(){ AL.open=false; closeDialog($('#alter')); if (alterUI){ alterUI.hide(); alterUI.stop(); if (alterUI.stay && AL.phase!=='follow') alterFollow(); } }
+function alterFollow(){                                     // 有人說過想消失：不回鏡子，一直跟著他走到關掉網頁（不記錄）
+  AL.phase='follow'; AL.fx=-1; AL.fy=.4;
+  if (Math.hypot(AL.px-me.x, AL.py-me.y)>900){ AL.px=me.x-110*sc; AL.py=me.y+40*sc; }   // 從書旁開始的：直接出現在旁邊
+  if (AL.el){ AL.el.classList.remove('say','near'); AL.el.style.opacity=''; AL.el.style.display=''; }
+}
 function setupNote(){
   const t=$('#note-t'), n=$('#note-n'), msg=$('#note-msg');
   t.addEventListener('input',()=>{ n.textContent=[...t.value].length+' / 60'; });
@@ -2046,7 +2051,15 @@ function placeUI(){
         AL.x=ALTER_BY_BOOK.x+Math.cos(a)*e*1100; AL.y=ALTER_BY_BOOK.y+Math.sin(a)*e*1100; o.el.style.opacity=(1-u).toFixed(2);
         if (u>=1) alterArrive();
       }
-      if (AL.phase==='mirror'){
+      if (AL.phase==='follow'){                              // 跟在旁邊一個身體遠，慢半拍；他停它停
+        const sp=Math.hypot(me.vx,me.vy);
+        if (sp>40){ const fx=-me.vx/sp, fy=-me.vy/sp, k=Math.min(1,dtA*1.5); AL.fx+=(fx-AL.fx)*k; AL.fy+=(fy-AL.fy)*k; }   // 在他後面一點
+        const fl=Math.hypot(AL.fx,AL.fy)||1, D=100*sc, tx=me.x+AL.fx/fl*D, ty=me.y+AL.fy/fl*D;
+        const e=REDUCED ? 1 : Math.min(1,dtA*2.5); AL.px=lerp(AL.px, tx, e); AL.py=lerp(AL.py, ty, e);
+        const far=Math.hypot(AL.px-me.x, AL.py-me.y), M=260*sc; if (far>M){ AL.px=me.x+(AL.px-me.x)*M/far; AL.py=me.y+(AL.py-me.y)*M/far; }   // 跑太快也不會被甩掉
+        AL.r=lerp(AL.r, 24*sc, Math.min(1,dtA*2));
+        o.el.style.display=''; o.el.classList.remove('near'); o.el.classList.add('body'); place(o.el, AL.px, AL.py);
+      } else if (AL.phase==='mirror'){
         const dx=me.x-ALTER_AT.x, dy=me.y-ALTER_AT.y, d=Math.hypot(dx,dy);
         o.el.style.display = d<1400 ? '' : 'none';
         o.el.classList.toggle('near', d<300*audioScale());

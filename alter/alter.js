@@ -30,7 +30,7 @@ window.makeAlter = function (el){
   const mapsOf = ask => !ask || !ask.a ? [] : Array.isArray(ask.a) ? (typeof ask.a[0] === 'string' ? [Object.fromEntries(ask.a.map(t => [t, null]))] : ask.a) : [ask.a];
 
   let S;                                                  // 一場對話的狀態
-  const META = { times: 0, asked: new Set(), hinted: new Set(), guide: false, more: 0, dry: 0, liked: new Set(), used: new Set(), usedT: new Set(), early: 0, right: 0, ended: 0, end2: new Set(), who: null };   // 同一次造訪裡跨場記住的事（不含訪客打的字）
+  const META = { times: 0, asked: new Set(), hinted: new Set(), guide: false, more: 0, dry: 0, liked: new Set(), used: new Set(), usedT: new Set(), early: 0, right: 0, ended: 0, end2: new Set(), who: null, stay: false, stayN: 0, stayLast: [] };   // 同一次造訪裡跨場記住的事（不含訪客打的字）
   const fresh = () => ({ sent: 0, typing: null, guess: undefined, guessing: false, used: new Set(), busy: false, listening: false, shown: new Set(), usedPoem: false,
     ask: null, answering: null, asked: new Set(), choice: -1, note: null, said: [], saidIds: [], quoted: [], lastHour: false, who2: false, again: false, same: false, doors: new Set(), ctx: { poems: [] }, read: new Set(),
     POEM_ROUND: 1 + Math.floor(Math.random() * 2), run: 0, onSent: null });
@@ -415,7 +415,7 @@ window.makeAlter = function (el){
   function crisisReply(text){                             // 想消失之後：整場只說安靜的話，不開玩笑、不問你是誰，四輪就收
     const m = (window.ALTER_MOODS || []).find(x => x.first), parts = [];
     const pick = arr => { const f = arr.filter(r => !S.used.has(r)); if (!f.length) return null; const t = choice(f); S.used.add(t); return t; };
-    if (!S.crisis){ S.crisis = true; parts.push({ t: m.r[0] }); S.used.add(m.r[0]); const f = pick(m.f || []); if (f) parts.push({ t: f }); }
+    if (!S.crisis){ S.crisis = true; META.stay = true; parts.push({ t: m.r[0] }); S.used.add(m.r[0]); const f = pick(m.f || []); if (f) parts.push({ t: f }); }
     else parts.push({ t: pick([...m.r.slice(1), ...(m.f || [])].filter(r => S.sent < A.LIMIT || !/再跟我講|對不對|嗎/.test(r))) || '我在' });   // 最後一輪不留問句、不說「先不要走」
     if (S.sent < A.LIMIT){ S.ask = { q: pick(CALM) || CALM[0], calm: true }; S.who2 = false; parts.push({ t: S.ask.q }); }
     return parts;
@@ -450,14 +450,37 @@ window.makeAlter = function (el){
     parts.push({ t: S.who2 ? fill(A.WHO2.q, { who: META.who }) : main.quiet && S.ask !== A.WHO ? '你還在嗎 想講什麼都可以' : S.ask.q });
     return parts;
   }
+  function diaryReply(text){                              // 跟著走之後的日記：每句回一到兩句支持的話，偶爾讓人笑一下；不問題目、沒有次數
+    const D = A.STAY, last = META.stayLast, n = [...text.replace(/\s/g, '')].length, key = r => [].concat(r).join('／');
+    const fresh = arr => { const f = (arr || []).filter(r => !last.includes(key(r))); return f.length ? f : (arr || []).filter(r => key(r) !== last[last.length - 1]); };
+    const sad = isCrisis(text), prev = last[last.length - 1] || '', funPrev = (D.fun || []).some(r => key(r) === prev), sosPrev = (D.sos || []).some(r => key(r) === prev);
+    let pool;
+    if (sad && D.sos) pool = D.sos;                      // 又講到想消失：每次都回 1925，換著說
+    else if (/還在|在嗎|在不在/.test(text) && D.here) pool = D.here;
+    else if (/掰|拜拜|bye|晚安|先走|要睡了/i.test(text) && D.bye) pool = D.bye;
+    else if (n >= 25 && D.long && Math.random() < .4) pool = D.long;
+    else if (D.fun && !funPrev && !sosPrev && Math.random() < .3) pool = D.fun;   // 剛講完 1925 不開玩笑，也不連兩次
+    else pool = D.r;
+    const r = choice(fresh(pool)); last.push(key(r)); if (last.length > 20) last.shift();
+    return [].concat(r).slice(0, 2);
+  }
   const isSame = t => /還是|沒變|一樣|當然|^(是|對|嗯|yes|ok)/.test(t) && !/不是|不再|不一樣|變了|改/.test(t);
   const isNope = t => /^(不是了?|沒有|不|no|nope|變了|改了|不一樣了?|不太是)$/.test(t);
   async function send(){
-    const text = input.value.replace(/\s+/g, ' ').trim().slice(0, 60);
+    const text = input.value.replace(/\s+/g, ' ').trim().slice(0, S && S.diary ? 300 : 60);   // 日記可以寫長一點
     if (!text || !S || S.busy || !S.listening) return;
     const run = S.run, ask = S.answering;
     S.busy = true; S.listening = false; input.value = ''; sendBtn.disabled = true; opts.innerHTML = '';
     stopTyping(); say(text, 'v');
+    if (S.diary){                                        // 日記：不算輪數、不猜字、不結束
+      await wait(EARLY_MS + 500); if (run !== S.run) return;
+      for (const t of diaryReply(text)){                 // 一到兩個泡泡
+        S.typing = say('⋯', 'a typing'); await wait(Math.min(1800, 500 + [...t].length * 45)); stopTyping(); if (run !== S.run) return;
+        say(t, 'a');
+      }
+      await wait(500); if (run !== S.run) return;
+      return listen();
+    }
     if (ask === A.WHO && S.who2 && !S.again){              // 「你上次說的 現在還是嗎」
       const sq = squash(text);
       if (isSame(sq)) S.same = true;
@@ -602,14 +625,24 @@ window.makeAlter = function (el){
   input.addEventListener('blur', () => setTimeout(fit, 250));
 
   return {
+    get stay(){ return !!META.stay; },                  // 有人說過想消失：關掉之後要跟著他走
     get done(){ return !!S && (poem.classList.contains('on') || S.sent >= A.LIMIT); },   // 結束了，或正要出現詩
     async start(onSent, ctx){                             // 新的一次見面：它先開口
       const run = (S ? S.run : 0) + 1; S = fresh(); S.run = run; S.onSent = onSent;
       S.ctx = Object.assign({ poems: [] }, ctx || {}); S.read = new Set(S.ctx.poems);
       const first = META.times === 0 && !!A.FIRST, book = S.ctx.at === 'book';   // 每次進站第一次點它只介紹
       S.canChat = true; META.times++;                     // 第一次見面也可以直接聊
-      quiet(); log.innerHTML = ''; line.innerHTML = ''; opts.innerHTML = ''; poem.classList.remove('on');
+      quiet(); input.maxLength = 60; log.innerHTML = ''; line.innerHTML = ''; opts.innerHTML = ''; poem.classList.remove('on');
       await wait(700); if (run !== S.run) return;
+      if (META.stay && A.STAY){                           // 跟著走之後再點它：只有日記，沒有門、題目、詩
+        S.diary = true; S.crisis = true; input.maxLength = 300; const lines = META.stayN++ ? A.STAY.again : A.STAY.open;
+        for (let n = 0; n < lines.length; n++){
+          if (n){ S.typing = say('⋯', 'a typing'); await wait(900); stopTyping(); if (run !== S.run) return; }
+          say(lines[n], 'a');
+        }
+        await wait(500); if (run !== S.run) return;
+        return listen();
+      }
       // 第一次只介紹，之後才能聊
       const lines = first ? A.FIRST[book ? 'book' : 'mirror'] : [META.times > 1 && A.AGAIN ? choice(META.times > 2 && A.AGAIN3 ? A.AGAIN3 : A.AGAIN) : book && A.FIRST ? A.FIRST.book[0] : A.OPEN[0], here()].filter(Boolean);
       for (let n = 0; n < lines.length; n++){
